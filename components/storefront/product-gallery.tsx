@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { useState, useCallback, type MouseEvent } from "react";
 import Zoom from "react-medium-image-zoom";
 import "react-medium-image-zoom/dist/styles.css";
 import { Button } from "@/components/ui/button";
@@ -13,9 +13,7 @@ interface ProductGalleryProps {
 
 export function ProductGallery({ images }: ProductGalleryProps) {
   const [selectedIndex, setSelectedIndex] = useState(0);
-  const [imageAspectRatios, setImageAspectRatios] = useState<
-    Record<string, number>
-  >({});
+  const [zoomedIndex, setZoomedIndex] = useState<number | null>(null);
 
   const galleryImages = [...new Set(images.filter(Boolean))];
   const activeIndex = Math.min(
@@ -35,10 +33,18 @@ export function ProductGallery({ images }: ProductGalleryProps) {
     );
   }, [activeIndex, galleryImages.length]);
 
+  const updateZoomOrigin = useCallback((event: MouseEvent<HTMLDivElement>) => {
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const x = Math.max(0, Math.min(100, ((event.clientX - bounds.left) / bounds.width) * 100));
+    const y = Math.max(0, Math.min(100, ((event.clientY - bounds.top) / bounds.height) * 100));
+    event.currentTarget.style.setProperty("--zoom-x", `${x}%`);
+    event.currentTarget.style.setProperty("--zoom-y", `${y}%`);
+  }, []);
+
   if (galleryImages.length === 0) {
     return (
       <div
-        className="aspect-square rounded-md bg-muted"
+        className="aspect-[3/4] rounded-md bg-muted"
         aria-label="No product images available"
       />
     );
@@ -47,10 +53,13 @@ export function ProductGallery({ images }: ProductGalleryProps) {
   return (
     <div className="flex flex-col gap-3">
       <div
-        className="group relative w-full overflow-hidden rounded-md bg-muted"
-        style={{
-          aspectRatio: imageAspectRatios[galleryImages[activeIndex]] ?? "3 / 2",
+        className="group relative aspect-[3/4] w-full overflow-hidden rounded-md bg-muted"
+        onMouseEnter={(event) => {
+          updateZoomOrigin(event);
+          setZoomedIndex(activeIndex);
         }}
+        onMouseMove={updateZoomOrigin}
+        onMouseLeave={() => setZoomedIndex(null)}
       >
         <div className="relative h-full w-full">
           {galleryImages.map((image, index) => (
@@ -66,17 +75,15 @@ export function ProductGallery({ images }: ProductGalleryProps) {
                   <img
                     src={image}
                     alt={`Product image ${index + 1}`}
-                    className="block h-full w-full cursor-zoom-in object-contain transition-transform ease-out duration-700 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-                    onLoad={(event) => {
-                      const { naturalWidth, naturalHeight } =
-                        event.currentTarget;
-                      if (naturalWidth > 0 && naturalHeight > 0) {
-                        setImageAspectRatios((ratios) => ({
-                          ...ratios,
-                          [image]: naturalWidth / naturalHeight,
-                        }));
-                      }
+                    className={cn(
+                      "block h-full w-full object-cover transition-transform duration-300 ease-out motion-reduce:transition-none",
+                      zoomedIndex === index ? "cursor-zoom-out" : "cursor-zoom-in",
+                    )}
+                    style={{
+                      transform: zoomedIndex === index ? "scale(2.15)" : "scale(1)",
+                      transformOrigin: "var(--zoom-x, 50%) var(--zoom-y, 50%)",
                     }}
+                    draggable={false}
                   />
                 </Zoom>
               </div>

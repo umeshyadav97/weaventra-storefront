@@ -62,9 +62,9 @@ export default async function ProductDetailPage({
     product.rating - fullStars >= 0.25 && product.rating - fullStars < 0.75;
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+    <div className="mx-auto w-full min-w-0 max-w-7xl overflow-x-clip px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
       <nav
-        className="mb-6 text-sm text-muted-foreground"
+        className="mb-6 hidden text-sm text-muted-foreground sm:block"
         aria-label="Breadcrumb"
       >
         <ol className="flex items-center gap-1.5">
@@ -96,18 +96,18 @@ export default async function ProductDetailPage({
         </ol>
       </nav>
 
-      <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
+      <div className="grid min-w-0 gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-12">
         <div className="lg:sticky lg:top-24 lg:self-start">
           <ProductGallery images={product.images} />
         </div>
 
-        <div className="flex flex-col gap-4">
+        <div className="flex min-w-0 flex-col gap-4">
           <div>
             <p className="text-sm font-bold text-foreground mb-1">
               {product.brand}
             </p>
-            <div className="flex items-center gap-2">
-              <h1 className="font-heading text-2xl font-bold text-foreground sm:text-3xl">
+            <div className="flex min-w-0 items-center gap-2">
+              <h1 className="min-w-0 break-words font-heading text-2xl font-bold text-foreground sm:text-3xl">
                 {product.name}
               </h1>
               <ShareButton title={product.name} />
@@ -151,10 +151,6 @@ export default async function ProductDetailPage({
         </div>
       </div>
 
-      <div className="mt-8 sm:mt-12" id="reviews">
-        <ReviewSnapshot product={product} reviews={productReviews} />
-      </div>
-
       <div className="mt-12 sm:mt-16" id="product-tabs">
         <ProductTabs
           product={product}
@@ -162,6 +158,10 @@ export default async function ProductDetailPage({
           reviews={productReviews}
           questions={productQuestions}
         />
+      </div>
+
+      <div className="mt-8 sm:mt-12" id="reviews">
+        <ReviewSnapshot product={product} reviews={productReviews} />
       </div>
 
       {companionProducts.length > 0 && (

@@ -4,33 +4,33 @@ import { ArrowRight } from "lucide-react";
 
 export function HeroBanner() {
   return (
-    <section className="relative">
+    <section className="relative w-full overflow-hidden bg-background">
       {/* Full-width hero image with overlay */}
-      <div className="relative h-[70vh] min-h-[480px] max-h-[720px] overflow-hidden bg-foreground">
+      <div className="relative h-[min(78svh,720px)] min-h-[520px] max-h-[720px] overflow-hidden bg-foreground sm:h-[70vh] sm:min-h-[480px]">
         <img
           src="/weaventra-home-hero.png"
           alt="Warm minimalist living room with a handwoven rug"
-          className="absolute inset-0 h-full w-full object-cover opacity-60"
+          className="absolute inset-0 h-full w-full object-cover object-[62%_center] opacity-60 sm:object-center"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-transparent" />
 
-        <div className="relative mx-auto flex h-full max-w-7xl items-center px-4 sm:px-6 lg:px-8">
-          <div className="max-w-xl">
-            <p className="text-xs font-medium uppercase tracking-[0.2em] text-white/80 sm:text-sm">
+        <div className="relative mx-auto flex h-full w-full max-w-7xl items-center px-5 sm:px-6 lg:px-8">
+          <div className="w-full min-w-0 max-w-xl">
+            <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-white/80 sm:text-sm sm:tracking-[0.2em]">
               THE ART OF FINE WEAVING
             </p>
-            <div className="mt-4 font-heading text-3xl font-bold text-white leading-[0.95] tracking-tight sm:text-2xl md:text-3xl lg:text-6xl">
+            <h1 className="mt-4 max-w-[14ch] font-heading text-[clamp(2rem,8vw,3rem)] font-bold leading-[1.02] tracking-tight text-white sm:max-w-none sm:text-3xl md:text-4xl lg:text-6xl">
               Crafted With Tradition. Designed For Today.
-            </div>
-            <p className="mt-5 max-w-xl text-sm text-white/80 leading-relaxed sm:text-base">
+            </h1>
+            <p className="mt-5 max-w-xl text-sm leading-relaxed text-white/85 sm:text-base">
               Experience the beauty of thoughtful craftsmanship, intricate
               textures and distinctive designs made to elevate your living
               spaces.
             </p>
-            <div className="mt-8 flex gap-4">
+            <div className="mt-7 flex w-full flex-col gap-3 sm:mt-8 sm:w-auto sm:flex-row sm:gap-4">
               <Button
                 size="lg"
-                className="rounded-none bg-white text-black px-8 hover:bg-neutral-200"
+                className="w-full rounded-none bg-white px-4 text-sm text-black hover:bg-neutral-200 sm:w-auto sm:px-8 sm:text-base"
                 render={<Link href="/products" />}
               >
                 Explore Handmade Rugs
@@ -39,7 +39,7 @@ export function HeroBanner() {
               <Button
                 size="lg"
                 variant="ghost"
-                className="rounded-none border border-white text-white px-8 hover:bg-white hover:text-black"
+                className="w-full rounded-none border border-white px-4 text-sm text-white hover:bg-white hover:text-black sm:w-auto sm:px-8 sm:text-base"
                 render={<Link href="/about#our-story" />}
               >
                 Our Story

@@ -301,15 +301,17 @@ export function ProductTabs({ product, specs, reviews, questions }: ProductTabsP
   const sortedReviews = sortReviews(filteredReviews, sortBy)
 
   return (
-    <Tabs defaultValue="description">
-      <TabsList>
-        <TabsTrigger value="description">Description</TabsTrigger>
-        <TabsTrigger value="specs">Specifications</TabsTrigger>
-        <TabsTrigger value="reviews">Reviews ({product.reviewCount.toLocaleString()})</TabsTrigger>
-        {questions && questions.length > 0 && (
-          <TabsTrigger value="qa">Q&A ({questions.length})</TabsTrigger>
-        )}
-      </TabsList>
+    <Tabs defaultValue="description" className="min-w-0">
+      <div className="w-full max-w-full overflow-x-auto sm:w-fit">
+        <TabsList className="w-max min-w-full sm:w-fit sm:min-w-0">
+          <TabsTrigger value="description">Description</TabsTrigger>
+          <TabsTrigger value="specs">Specifications</TabsTrigger>
+          <TabsTrigger value="reviews">Reviews ({product.reviewCount.toLocaleString()})</TabsTrigger>
+          {questions && questions.length > 0 && (
+            <TabsTrigger value="qa">Q&A ({questions.length})</TabsTrigger>
+          )}
+        </TabsList>
+      </div>
 
       <TabsContent value="description" className="mt-4">
         {product.longDescription ? (

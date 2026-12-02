@@ -54,10 +54,10 @@ export function StoreHeader() {
           scrolled && "shadow-sm",
         )}
       >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl px-2 sm:px-6 lg:px-8">
           <div
             className={cn(
-              "flex items-center gap-4 transition-all duration-200",
+              "flex items-center gap-0 sm:gap-4 transition-all duration-200",
               scrolled ? "h-14" : "h-16",
             )}
           >
@@ -75,7 +75,7 @@ export function StoreHeader() {
             {/* Logo */}
             <Link
               href="/"
-              className="flex shrink-0 items-center gap-2 font-heading font-bold"
+              className="flex shrink-0 items-center gap-1 font-heading font-bold sm:gap-2"
             >
               <Image
                 src="/weaventra.png"
@@ -84,13 +84,13 @@ export function StoreHeader() {
                 height={32}
                 className={cn(
                   "object-contain transition-all",
-                  scrolled ? "h-7 w-7" : "h-8 w-8",
+                  scrolled ? "h-6 w-6 sm:h-7 sm:w-7" : "h-7 w-7 sm:h-8 sm:w-8",
                 )}
               />
               <span
                 className={cn(
                   "text-foreground transition-all tracking-tight",
-                  scrolled ? "text-base" : "text-lg",
+                  scrolled ? "text-sm sm:text-base" : "text-sm sm:text-lg",
                 )}
               >
                 WEAVENTRA
@@ -165,8 +165,10 @@ export function StoreHeader() {
                 <TooltipContent>Cart</TooltipContent>
               </Tooltip>
 
-              <CurrencySelector />
-              <ThemeToggle />
+              <div className="hidden items-center gap-0.5 md:flex">
+                <CurrencySelector />
+                <ThemeToggle />
+              </div>
             </div>
           </div>
 

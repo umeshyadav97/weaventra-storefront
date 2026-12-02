@@ -46,29 +46,31 @@ export function PdpActions({
   }
 
   return (
-    <div className="flex items-center gap-3">
+    <div className="flex w-full min-w-0 items-center gap-2 sm:gap-3">
       <QuantitySelector
         min={1}
         max={product.stock}
         defaultValue={1}
         onChange={setQuantity}
+        compact
       />
       <Button
         size="lg"
-        className="flex-[3] rounded-full"
+        className="w-0 min-w-0 flex-1 shrink rounded-full px-2 text-sm sm:w-auto sm:flex-[3] sm:px-5 sm:text-base"
         disabled={product.stock === 0 || isAdding}
         onClick={handleAddToCart}
       >
         {isAdding ? (
           <>
-            <ShoppingCart className="mr-2 size-5" />
-            Adding to Cart
-            <LoaderCircle className="ml-2 size-4 animate-spin" aria-hidden="true" />
+            <ShoppingCart className="mr-1 size-4 sm:mr-2 sm:size-5" />
+            <span className="sm:hidden">Adding</span>
+            <span className="hidden sm:inline">Adding to Cart</span>
+            <LoaderCircle className="ml-1 size-4 animate-spin sm:ml-2" aria-hidden="true" />
           </>
         ) : addedToCart ? (
           <>
             <svg
-              className="mr-2 size-5"
+              className="mr-1 size-4 sm:mr-2 sm:size-5"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -93,7 +95,7 @@ export function PdpActions({
             <Button
               variant="outline"
               size="icon"
-              className="shrink-0 size-11 cusror-pointer"
+              className="size-10 shrink-0 sm:size-11"
               aria-label={
                 wishActive ? "Remove from wishlist" : "Add to wishlist"
               }
@@ -160,40 +162,41 @@ export function MobileStickyCart({
   const priceText = `$${displayPrice.toFixed(2)}`;
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-50 border-t border-border bg-background/95 backdrop-blur p-3 md:hidden transition-transform duration-300">
-      <div className="mx-auto flex max-w-7xl items-center gap-3">
-        <div className="flex flex-col min-w-0">
+    <div className="fixed inset-x-0 bottom-0 z-50 border-t border-border bg-background/95 p-2 backdrop-blur md:hidden sm:p-3 transition-transform duration-300">
+      <div className="mx-auto flex w-full min-w-0 max-w-7xl items-center gap-2">
+        <div className="flex min-w-0 shrink-0 flex-col">
           {selectedSizeLabel ? (
-            <span className="text-sm text-muted-foreground truncate">
+            <span className="max-w-24 truncate text-xs text-muted-foreground sm:text-sm">
               Size {selectedSizeLabel}
             </span>
           ) : null}
           {product.salePrice ? (
             <div className="flex items-center gap-2">
-              <span className="text-lg font-bold text-foreground">
+              <span className="text-sm font-bold text-foreground sm:text-lg">
                 {priceText}
               </span>
-              <span className="text-xs text-muted-foreground line-through">
+              <span className="text-[10px] text-muted-foreground line-through sm:text-xs">
                 ${product.price.toFixed(2)}
               </span>
             </div>
           ) : (
-            <span className="text-lg font-bold text-foreground">
+            <span className="text-sm font-bold text-foreground sm:text-lg">
               {priceText}
             </span>
           )}
         </div>
         <Button
           size="lg"
-          className="flex-1 rounded-full"
+          className="w-0 min-w-0 flex-1 shrink rounded-full px-2 text-sm sm:px-5 sm:text-base"
           disabled={isAdding}
           onClick={handleAddToCart}
         >
           {isAdding ? (
             <>
-              <ShoppingCart className="mr-2 size-4" />
-              Adding to Cart
-              <LoaderCircle className="ml-2 size-4 animate-spin" aria-hidden="true" />
+              <ShoppingCart className="mr-1 size-4 sm:mr-2" />
+              <span className="sm:hidden">Adding</span>
+              <span className="hidden sm:inline">Adding to Cart</span>
+              <LoaderCircle className="ml-1 size-4 animate-spin sm:ml-2" aria-hidden="true" />
             </>
           ) : addedToCart ? (
             <>
