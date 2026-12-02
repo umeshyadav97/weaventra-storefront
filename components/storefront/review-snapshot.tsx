@@ -33,7 +33,7 @@ export function ReviewSnapshot({ product, reviews = [] }: ReviewSnapshotProps) {
 
   const distribution = [5, 4, 3, 2, 1].map((star) => {
     if (reviews.length > 0) {
-      const count = reviews.filter((r) => Math.floor(r.rating) === star).length
+      const count = reviews.filter((r) => Math.round(r.rating) === star).length
       return { star, count, pct: reviews.length > 0 ? (count / reviews.length) * 100 : 0 }
     }
     const dist: Record<number, number[]> = {
@@ -117,14 +117,7 @@ export function ReviewSnapshot({ product, reviews = [] }: ReviewSnapshotProps) {
                 <div key={review.id} className="flex flex-col gap-1.5 border-b border-border pb-4 last:border-b-0 last:pb-0">
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
-                      <div className="flex items-center gap-0.5">
-                        {Array.from({ length: 5 }, (_, i) => (
-                          <Star
-                            key={i}
-                            className={`size-3 ${i < review.rating ? "fill-warning text-warning" : "fill-muted text-muted"}`}
-                          />
-                        ))}
-                      </div>
+                      <SnapshotStarDisplay rating={review.rating} />
                       <span className="text-sm font-medium text-foreground">{review.author}</span>
                       {review.verified && (
                         <Badge variant="secondary" className="gap-1 text-[10px] px-1.5 py-0">

@@ -56,7 +56,7 @@ function ReviewBreakdown({
   const total = reviews.length
   const counts = [5, 4, 3, 2, 1].map((star) => ({
     star,
-    count: reviews.filter((r) => Math.floor(r.rating) === star).length,
+    count: reviews.filter((r) => Math.round(r.rating) === star).length,
   }))
 
   return (
@@ -296,7 +296,7 @@ export function ProductTabs({ product, specs, reviews, questions }: ProductTabsP
 
   // Apply filtering and sorting
   const filteredReviews = starFilter
-    ? reviews.filter((r) => Math.floor(r.rating) === starFilter)
+    ? reviews.filter((r) => Math.round(r.rating) === starFilter)
     : reviews
   const sortedReviews = sortReviews(filteredReviews, sortBy)
 

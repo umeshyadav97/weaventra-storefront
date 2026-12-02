@@ -1,49 +1,73 @@
-"use client"
+"use client";
 
-import { useState, useCallback } from "react"
-import { Button } from "@/components/ui/button"
+import { useState, useCallback } from "react";
+import { Button } from "@/components/ui/button";
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/components/ui/tooltip"
-import { ShoppingCart, Heart } from "lucide-react"
-import { QuantitySelector } from "@/components/storefront/quantity-selector"
-import { cn } from "@/lib/utils"
-import { useCart } from "@/context/cart-context"
-import { useWishlist } from "@/context/wishlist-context"
-import type { Product } from "@/types"
+} from "@/components/ui/tooltip";
+import { ShoppingCart, Heart } from "lucide-react";
+import { QuantitySelector } from "@/components/storefront/quantity-selector";
+import { cn } from "@/lib/utils";
+import { useCart } from "@/context/cart-context";
+import { useWishlist } from "@/context/wishlist-context";
+import type { Product } from "@/types";
 
 interface PdpActionsProps {
-  product: Product
-  selectedSizeLabel?: string | null
-  sizeSelectorId?: string
+  product: Product;
+  selectedSizeLabel?: string | null;
+  sizeSelectorId?: string;
 }
 
-export function PdpActions({ product, selectedSizeLabel, sizeSelectorId }: PdpActionsProps) {
-  const { addItem } = useCart()
-  const { isInWishlist, toggle: toggleWishlist } = useWishlist()
-  const wishActive = isInWishlist(product.id)
-  const [quantity, setQuantity] = useState(1)
-  const [addedToCart, setAddedToCart] = useState(false)
+export function PdpActions({
+  product,
+  selectedSizeLabel,
+  sizeSelectorId,
+}: PdpActionsProps) {
+  const { addItem } = useCart();
+  const { isInWishlist, toggle: toggleWishlist } = useWishlist();
+  const wishActive = isInWishlist(product.id);
+  const [quantity, setQuantity] = useState(1);
+  const [addedToCart, setAddedToCart] = useState(false);
 
   function handleAddToCart() {
-    addItem(product, quantity)
-    setAddedToCart(true)
-    setTimeout(() => setAddedToCart(false), 2000)
+    addItem(product, quantity);
+    setAddedToCart(true);
+    setTimeout(() => setAddedToCart(false), 2000);
   }
 
   function handleWishlistToggle() {
-    toggleWishlist(product)
+    toggleWishlist(product);
   }
 
   return (
     <div className="flex items-center gap-3">
-      <QuantitySelector min={1} max={product.stock} defaultValue={1} onChange={setQuantity} />
-      <Button size="lg" className="flex-[3] rounded-full" disabled={product.stock === 0} onClick={handleAddToCart}>
+      <QuantitySelector
+        min={1}
+        max={product.stock}
+        defaultValue={1}
+        onChange={setQuantity}
+      />
+      <Button
+        size="lg"
+        className="flex-[3] rounded-full"
+        disabled={product.stock === 0}
+        onClick={handleAddToCart}
+      >
         {addedToCart ? (
           <>
-            <svg className="mr-2 size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+            <svg
+              className="mr-2 size-5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
             Added to Cart
           </>
         ) : (
@@ -59,53 +83,67 @@ export function PdpActions({ product, selectedSizeLabel, sizeSelectorId }: PdpAc
             <Button
               variant="outline"
               size="icon"
-              className="shrink-0 size-11"
-              aria-label={wishActive ? "Remove from wishlist" : "Add to wishlist"}
+              className="shrink-0 size-11 cusror-pointer"
+              aria-label={
+                wishActive ? "Remove from wishlist" : "Add to wishlist"
+              }
               onClick={handleWishlistToggle}
             >
-              <Heart className={cn("size-5", wishActive && "fill-primary text-primary")} />
+              <Heart
+                className={cn(
+                  "size-5",
+                  wishActive && "fill-primary text-primary",
+                )}
+              />
             </Button>
           }
         />
-        <TooltipContent>{wishActive ? "Remove from wishlist" : "Add to wishlist"}</TooltipContent>
+        <TooltipContent>
+          {wishActive ? "Remove from wishlist" : "Add to wishlist"}
+        </TooltipContent>
       </Tooltip>
     </div>
-  )
+  );
 }
 
 interface MobileStickyCartProps {
-  product: Product
-  visible: boolean
-  selectedSizeLabel?: string | null
-  sizeSelectorId?: string
+  product: Product;
+  visible: boolean;
+  selectedSizeLabel?: string | null;
+  sizeSelectorId?: string;
 }
 
-export function MobileStickyCart({ product, visible, selectedSizeLabel, sizeSelectorId }: MobileStickyCartProps) {
-  const { addItem } = useCart()
-  const [addedToCart, setAddedToCart] = useState(false)
+export function MobileStickyCart({
+  product,
+  visible,
+  selectedSizeLabel,
+  sizeSelectorId,
+}: MobileStickyCartProps) {
+  const { addItem } = useCart();
+  const [addedToCart, setAddedToCart] = useState(false);
 
   const handleAddToCart = useCallback(() => {
     // If product has sizes but none selected, scroll to the size selector
-    const hasSizes = product.variants.some((v) => v.type === "size")
+    const hasSizes = product.variants.some((v) => v.type === "size");
     if (hasSizes && !selectedSizeLabel && sizeSelectorId) {
-      const el = document.getElementById(sizeSelectorId)
+      const el = document.getElementById(sizeSelectorId);
       if (el) {
-        el.scrollIntoView({ behavior: "smooth", block: "center" })
+        el.scrollIntoView({ behavior: "smooth", block: "center" });
       }
-      return
+      return;
     }
 
-    addItem(product)
-    setAddedToCart(true)
-    setTimeout(() => setAddedToCart(false), 2000)
-  }, [product, selectedSizeLabel, sizeSelectorId, addItem])
+    addItem(product);
+    setAddedToCart(true);
+    setTimeout(() => setAddedToCart(false), 2000);
+  }, [product, selectedSizeLabel, sizeSelectorId, addItem]);
 
-  if (!visible || product.stock === 0) return null
+  if (!visible || product.stock === 0) return null;
 
-  const displayPrice = product.salePrice ?? product.price
+  const displayPrice = product.salePrice ?? product.price;
 
   // Build label text: "Size M . $168.00" or just "$168.00"
-  const priceText = `$${displayPrice.toFixed(2)}`
+  const priceText = `$${displayPrice.toFixed(2)}`;
 
   return (
     <div className="fixed inset-x-0 bottom-0 z-50 border-t border-border bg-background/95 backdrop-blur p-3 md:hidden transition-transform duration-300">
@@ -118,17 +156,37 @@ export function MobileStickyCart({ product, visible, selectedSizeLabel, sizeSele
           ) : null}
           {product.salePrice ? (
             <div className="flex items-center gap-2">
-              <span className="text-lg font-bold text-foreground">{priceText}</span>
-              <span className="text-xs text-muted-foreground line-through">${product.price.toFixed(2)}</span>
+              <span className="text-lg font-bold text-foreground">
+                {priceText}
+              </span>
+              <span className="text-xs text-muted-foreground line-through">
+                ${product.price.toFixed(2)}
+              </span>
             </div>
           ) : (
-            <span className="text-lg font-bold text-foreground">{priceText}</span>
+            <span className="text-lg font-bold text-foreground">
+              {priceText}
+            </span>
           )}
         </div>
-        <Button size="lg" className="flex-1 rounded-full" onClick={handleAddToCart}>
+        <Button
+          size="lg"
+          className="flex-1 rounded-full"
+          onClick={handleAddToCart}
+        >
           {addedToCart ? (
             <>
-              <svg className="mr-2 size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+              <svg
+                className="mr-2 size-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
               Added
             </>
           ) : (
@@ -140,5 +198,5 @@ export function MobileStickyCart({ product, visible, selectedSizeLabel, sizeSele
         </Button>
       </div>
     </div>
-  )
+  );
 }

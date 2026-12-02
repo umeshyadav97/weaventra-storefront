@@ -39,6 +39,24 @@ export interface ProductVariant {
   priceAdjustment: number
 }
 
+/** Fields stored in product-catalog.json for product cards and catalog filters. */
+export type ProductCatalogRecord = Omit<
+  Product,
+  "longDescription" | "features" | "images" | "variants" | "specs"
+>
+
+/** Detail-only fields stored in product-details.json under the product ID.
+ * `images` contains additional gallery views; the main image is ProductCatalogRecord.image.
+ */
+export interface ProductDetailsRecord {
+  longDescription?: string
+  features?: string[]
+  images: string[]
+  variants: ProductVariant[]
+  specs: Record<string, string>
+  reviews?: Omit<Review, "productId">[]
+}
+
 export interface Category {
   id: string
   name: string

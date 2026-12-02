@@ -1,40 +1,45 @@
-"use client"
+"use client";
 
-import Link from "next/link"
-import { useState } from "react"
-import type { Product } from "@/types"
+import Link from "next/link";
+import { useState } from "react";
+import type { Product } from "@/types";
 import {
   Dialog,
   DialogContent,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui/dialog"
-import { Button } from "@/components/ui/button"
-import { Star, StarHalf, ShoppingCart } from "lucide-react"
-import { useCart } from "@/context/cart-context"
-import { toast } from "sonner"
-import { formatReviewCount } from "@/components/storefront/product-card"
+} from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
+import { Star, StarHalf, ShoppingCart } from "lucide-react";
+import { useCart } from "@/context/cart-context";
+import { toast } from "sonner";
+import { formatReviewCount } from "@/components/storefront/product-card";
 
 interface QuickViewDialogProps {
-  product: Product
-  open: boolean
-  onOpenChange: (open: boolean) => void
+  product: Product;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
 }
 
-export function QuickViewDialog({ product, open, onOpenChange }: QuickViewDialogProps) {
-  const { addItem } = useCart()
-  const [selectedColor, setSelectedColor] = useState<string | null>(null)
-  const [selectedSize, setSelectedSize] = useState<string | null>(null)
+export function QuickViewDialog({
+  product,
+  open,
+  onOpenChange,
+}: QuickViewDialogProps) {
+  const { addItem } = useCart();
+  const [selectedColor, setSelectedColor] = useState<string | null>(null);
+  const [selectedSize, setSelectedSize] = useState<string | null>(null);
 
-  const colorVariants = product.variants.filter((v) => v.type === "color")
-  const sizeVariants = product.variants.filter((v) => v.type === "size")
-  const fullStars = Math.floor(product.rating)
-  const hasHalf = product.rating - fullStars >= 0.25 && product.rating - fullStars < 0.75
+  const colorVariants = product.variants.filter((v) => v.type === "color");
+  const sizeVariants = product.variants.filter((v) => v.type === "size");
+  const fullStars = Math.floor(product.rating);
+  const hasHalf =
+    product.rating - fullStars >= 0.25 && product.rating - fullStars < 0.75;
 
   function handleAddToCart() {
-    addItem(product)
-    toast.success(`${product.name} added to cart`)
-    onOpenChange(false)
+    addItem(product);
+    toast.success(`${product.name} added to cart`);
+    onOpenChange(false);
   }
 
   return (
@@ -54,9 +59,7 @@ export function QuickViewDialog({ product, open, onOpenChange }: QuickViewDialog
             </div>
           </div>
           <div className="flex flex-col gap-3">
-            <p className="text-sm font-bold text-foreground">
-              {product.brand}
-            </p>
+            <p className="text-sm font-bold text-foreground">{product.brand}</p>
             <h2 className="font-heading text-lg font-bold text-foreground">
               {product.name}
             </h2>
@@ -70,11 +73,17 @@ export function QuickViewDialog({ product, open, onOpenChange }: QuickViewDialog
             <div className="flex items-baseline gap-2">
               {product.salePrice ? (
                 <>
-                  <span className="text-xl font-bold text-foreground">${product.salePrice.toFixed(2)}</span>
-                  <span className="text-sm text-muted-foreground line-through">${product.price.toFixed(2)}</span>
+                  <span className="text-xl font-bold text-foreground">
+                    ${product.salePrice.toFixed(2)}
+                  </span>
+                  <span className="text-sm text-muted-foreground line-through">
+                    ${product.price.toFixed(2)}
+                  </span>
                 </>
               ) : (
-                <span className="text-xl font-bold text-foreground">${product.price.toFixed(2)}</span>
+                <span className="text-xl font-bold text-foreground">
+                  ${product.price.toFixed(2)}
+                </span>
               )}
             </div>
 
@@ -84,7 +93,9 @@ export function QuickViewDialog({ product, open, onOpenChange }: QuickViewDialog
 
             {colorVariants.length > 0 && (
               <div className="flex flex-col gap-1.5">
-                <span className="text-xs font-medium text-foreground">Color</span>
+                <span className="text-xs font-medium text-foreground">
+                  Color
+                </span>
                 <div className="flex gap-1.5">
                   {colorVariants.map((v) => (
                     <button
@@ -101,7 +112,9 @@ export function QuickViewDialog({ product, open, onOpenChange }: QuickViewDialog
 
             {sizeVariants.length > 0 && (
               <div className="flex flex-col gap-1.5">
-                <span className="text-xs font-medium text-foreground">Size</span>
+                <span className="text-xs font-medium text-foreground">
+                  Size
+                </span>
                 <div className="flex flex-wrap gap-1.5">
                   {sizeVariants.map((v) => (
                     <button
@@ -142,5 +155,5 @@ export function QuickViewDialog({ product, open, onOpenChange }: QuickViewDialog
         </div>
       </DialogContent>
     </Dialog>
-  )
+  );
 }

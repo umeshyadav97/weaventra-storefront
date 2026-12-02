@@ -76,7 +76,7 @@ export default function ContactPage() {
                   <span className="block font-medium text-foreground">
                     Email
                   </span>
-                  umeshyadavaba099@gmail.com
+                  umeshyadava099@gmail.com
                 </span>
               </a>
             </div>

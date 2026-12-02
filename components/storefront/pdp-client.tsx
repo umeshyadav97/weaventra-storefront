@@ -1,63 +1,81 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import type { Product } from "@/types"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Separator } from "@/components/ui/separator"
-import { VariantSelector } from "@/components/storefront/variant-selector"
-import { SizeGuideDialog } from "@/components/storefront/size-guide-dialog"
-import { PdpStickyWrapper } from "@/components/storefront/pdp-sticky-wrapper"
-import { NotifyMeForm } from "@/components/storefront/notify-me-form"
+import { useState } from "react";
+import type { Product } from "@/types";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Separator } from "@/components/ui/separator";
+import { VariantSelector } from "@/components/storefront/variant-selector";
+import { SizeGuideDialog } from "@/components/storefront/size-guide-dialog";
+import { PdpStickyWrapper } from "@/components/storefront/pdp-sticky-wrapper";
+import { NotifyMeForm } from "@/components/storefront/notify-me-form";
 
-import { MapPin, Truck, RotateCcw, Shield } from "lucide-react"
-import { getEstimatedDelivery } from "@/data/seed"
+import { MapPin, Truck, RotateCcw, Shield } from "lucide-react";
+import { getEstimatedDelivery } from "@/data/seed";
 
 interface PdpClientProps {
-  product: Product
+  product: Product;
 }
 
-const SIZE_SELECTOR_ID = "pdp-size-selector"
+const SIZE_SELECTOR_ID = "pdp-size-selector";
 
 export function PdpClient({ product }: PdpClientProps) {
-  const [selectedColor, setSelectedColor] = useState<string | null>(null)
-  const [selectedSize, setSelectedSize] = useState<string | null>(null)
+  const [selectedColor, setSelectedColor] = useState<string | null>(null);
+  const [selectedSize, setSelectedSize] = useState<string | null>(null);
 
-  const colorVariants = product.variants.filter((v) => v.type === "color")
-  const sizeVariants = product.variants.filter((v) => v.type === "size")
+  const colorVariants = product.variants.filter((v) => v.type === "color");
+  const sizeVariants = product.variants.filter((v) => v.type === "size");
 
-  const selectedColorVariant = colorVariants.find((v) => v.id === selectedColor)
-  const selectedSizeVariant = sizeVariants.find((v) => v.id === selectedSize)
+  const selectedColorVariant = colorVariants.find(
+    (v) => v.id === selectedColor,
+  );
+  const selectedSizeVariant = sizeVariants.find((v) => v.id === selectedSize);
 
   // Calculate adjusted price based on selected variant
-  const basePrice = product.salePrice ?? product.price
-  const priceAdjustment = (selectedColorVariant?.priceAdjustment ?? 0) + (selectedSizeVariant?.priceAdjustment ?? 0)
-  const displayPrice = basePrice + priceAdjustment
+  const basePrice = product.salePrice ?? product.price;
+  const priceAdjustment =
+    (selectedColorVariant?.priceAdjustment ?? 0) +
+    (selectedSizeVariant?.priceAdjustment ?? 0);
+  const displayPrice = basePrice + priceAdjustment;
 
-  const savings = product.salePrice ? product.price - product.salePrice : 0
-  const savingsPct = product.salePrice ? Math.round((savings / product.price) * 100) : 0
+  const savings = product.salePrice ? product.price - product.salePrice : 0;
+  const savingsPct = product.salePrice
+    ? Math.round((savings / product.price) * 100)
+    : 0;
 
   // Get the label for the selected size (e.g. "M", "L")
-  const selectedSizeLabel = selectedSizeVariant?.value ?? null
+  const selectedSizeLabel = selectedSizeVariant?.value ?? null;
 
   return (
     <div className="flex flex-col gap-4">
       {/* Price */}
       <div className="flex items-baseline gap-2">
         {product.priceOnRequest ? (
-          <span className="text-2xl font-bold text-foreground">Price on request</span>
+          <span className="text-2xl font-bold text-foreground">
+            Price on request
+          </span>
         ) : product.salePrice ? (
           <>
-            <span className="text-2xl font-bold text-foreground">${displayPrice.toFixed(2)}</span>
-            <span className="text-base text-muted-foreground line-through">${product.price.toFixed(2)}</span>
-            <span className="text-sm font-semibold text-chart-4">{savingsPct}% OFF</span>
+            <span className="text-2xl font-bold text-foreground">
+              ${displayPrice.toFixed(2)}
+            </span>
+            <span className="text-base text-muted-foreground line-through">
+              ${product.price.toFixed(2)}
+            </span>
+            <span className="text-sm font-semibold text-chart-4">
+              {savingsPct}% OFF
+            </span>
           </>
         ) : (
-          <span className="text-2xl font-bold text-foreground">${displayPrice.toFixed(2)}</span>
+          <span className="text-2xl font-bold text-foreground">
+            ${displayPrice.toFixed(2)}
+          </span>
         )}
       </div>
 
-      <p className="text-sm leading-relaxed text-muted-foreground">{product.description}</p>
+      <p className="text-sm leading-relaxed text-muted-foreground">
+        {product.description}
+      </p>
 
       <Separator />
 
@@ -88,7 +106,11 @@ export function PdpClient({ product }: PdpClientProps) {
             <span className="text-sm font-medium text-foreground">Size</span>
             <SizeGuideDialog />
           </div>
-          <VariantSelector variants={sizeVariants} type="size" onSelectionChange={(id) => setSelectedSize(id)} />
+          <VariantSelector
+            variants={sizeVariants}
+            type="size"
+            onSelectionChange={(id) => setSelectedSize(id)}
+          />
         </div>
       )}
 
@@ -122,7 +144,9 @@ export function PdpClient({ product }: PdpClientProps) {
             className="h-9 max-w-36"
             aria-label="ZIP code for delivery estimate"
           />
-          <Button variant="outline" size="sm">Check</Button>
+          <Button variant="outline" size="sm">
+            Check
+          </Button>
         </div>
         <div className="flex flex-col gap-1.5 text-muted-foreground">
           <div className="flex items-center gap-2">
@@ -139,7 +163,6 @@ export function PdpClient({ product }: PdpClientProps) {
           </div>
         </div>
       </div>
-
     </div>
-  )
+  );
 }
