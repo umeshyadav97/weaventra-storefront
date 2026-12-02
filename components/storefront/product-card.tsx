@@ -266,7 +266,6 @@ export function ProductCard({
     )
   }
 
-  const secondImage = product.images?.[1]
   const hasSale = !!product.salePrice
   const isNew = product.stock > 0 && isNewArrival(product.createdAt) && !hasSale
 
@@ -281,19 +280,9 @@ export function ProductCard({
             loading="lazy"
             decoding="async"
             className={cn(
-              "absolute inset-0 h-full w-full object-cover transition-opacity duration-500",
-              secondImage && "group-hover:opacity-0"
+              "absolute inset-0 h-full w-full object-cover transition-opacity duration-500"
             )}
           />
-          {secondImage && (
-            <img
-              src={secondImage}
-              alt={`${product.name} alternate view`}
-              loading="lazy"
-              decoding="async"
-              className="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-            />
-          )}
 
           {/* Single badge */}
           {hasSale && (
@@ -376,6 +365,9 @@ export function ProductCard({
             {/* P1-4: size availability on hover (lg+) */}
             <DescriptorWithSizes product={product} />
           </Link>
+          <p className="line-clamp-2 min-h-10 text-xs leading-5 text-muted-foreground">
+            {product.description}
+          </p>
           <PriceDisplay product={product} />
           {/* P1-3: colour swatches below price */}
           <ColorSwatches

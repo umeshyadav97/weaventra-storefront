@@ -2,6 +2,7 @@ import type {
   Category,
   CartItem,
   ProductBundle,
+  Product,
   ProductQuestion,
   Review,
   WishlistItem,
@@ -10,6 +11,7 @@ import { rugProducts } from "@/data/rug-products"
 import { products as handsCarpProducts } from "@/data/weaventra-hands-carp-products"
 import galleryImageData from "@/data/weaventra-product-gallery-images.json"
 import promptImageData from "@/data/weaventra-prompt-images.json"
+import uploadedRugData from "@/data/weaventra-uploaded-rugs.json"
 
 export function getEstimatedDelivery(): string {
   const now = new Date()
@@ -19,9 +21,8 @@ export function getEstimatedDelivery(): string {
   return `${format(start)} – ${format(end)}`
 }
 
-// The storefront now uses the rug catalogue only. The previous apparel seed is removed.
-// Keep the existing rug records and the HandsCarp sample, and include every usable
-// image from the 40-entry WEAVENTRA image dataset as a catalogue record.
+// The storefront now uses the rug catalogue only. Keep the existing rug records,
+// the HandsCarp sample, and the additional image dataset entries.
 const baseProducts = [...handsCarpProducts, ...rugProducts]
 
 const promptImageCategories: Record<number, string> = {
@@ -74,11 +75,15 @@ const representedImagePaths = new Set([
   ...galleryImageData.map((entry) => entry.image),
 ])
 
+const promptRatings = [4, 5, 4, 5]
+let promptProductIndex = 0
+
 const promptImageProducts = promptImageData.flatMap((entry) => {
   if (representedImagePaths.has(entry.image)) return []
   representedImagePaths.add(entry.image)
 
   const category = promptImageCategories[entry.id]
+  const rating = promptRatings[promptProductIndex++ % promptRatings.length]
   const slugTitle = entry.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")
   const imageProduct = rugProducts[0]
   return [{
@@ -102,29 +107,45 @@ const promptImageProducts = promptImageData.flatMap((entry) => {
     images: [entry.image],
     variants: [],
     specs: { "Dataset section": entry.section, Source: entry.source },
-    rating: 0,
+    rating,
     reviewCount: 0,
     createdAt: "2026-01-01",
   }]
 })
 
-export const products = [...baseProducts, ...promptImageProducts]
+const uploadedRugProducts: Product[] = uploadedRugData.map((entry) => ({
+  ...rugProducts[0],
+  id: entry.id,
+  imageGroupId: entry.imageGroupId,
+  name: entry.name,
+  slug: entry.slug,
+  description: entry.description,
+  longDescription: entry.description,
+  brand: "WEAVENTRA",
+  category: entry.category,
+  subcategory: entry.category,
+  tags: [entry.category, "uploaded-rug-catalogue", entry.imageGroupId],
+  status: "active",
+  price: 0,
+  priceOnRequest: true,
+  salePrice: undefined,
+  stock: 0,
+  sku: entry.id,
+  image: entry.image,
+  images: entry.images,
+  variants: [],
+  specs: { "Image group": entry.imageGroupId, "Image views": String(entry.images.length) },
+  rating: entry.rating,
+  reviewCount: 0,
+  createdAt: "2026-11-25",
+}))
 
-// The product catalogue shows each primary rug photo and each curated gallery
-// image as a filterable entry. Gallery images inherit the category of their linked rug.
-export const catalogueProducts = [
-  ...products.map((product) => ({ ...product, images: [product.image] })),
-  ...galleryImageData.flatMap((entry) => {
-    const product = rugProducts.find((item) => item.id === entry.product_id)
-    if (!product) return []
-    return [{
-      ...product,
-      name: entry.title,
-      image: entry.image,
-      images: [entry.image],
-    }]
-  }),
-]
+export const products = [...baseProducts, ...promptImageProducts, ...uploadedRugProducts]
+
+// Keep every product's full image gallery in the shared catalogue dataset.
+// ProductGrid uses only `image` for the catalogue card; the detail page uses
+// `images` for the selectable gallery.
+export const catalogueProducts = products
 
 const categoryDetails = [
   { name: "Hand-knotted", slug: "hand-knotted", description: "Rugs made by tying individual knots by hand." },

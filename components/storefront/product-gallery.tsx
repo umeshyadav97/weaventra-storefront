@@ -1,54 +1,91 @@
-"use client"
+"use client";
 
-import { useState, useCallback } from "react"
-import Zoom from "react-medium-image-zoom"
-import "react-medium-image-zoom/dist/styles.css"
-import { Button } from "@/components/ui/button"
-import { ChevronLeft, ChevronRight } from "lucide-react"
-import { cn } from "@/lib/utils"
+import { useState, useCallback } from "react";
+import Zoom from "react-medium-image-zoom";
+import "react-medium-image-zoom/dist/styles.css";
+import { Button } from "@/components/ui/button";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 interface ProductGalleryProps {
-  images: string[]
+  images: string[];
 }
 
 export function ProductGallery({ images }: ProductGalleryProps) {
-  const [selectedIndex, setSelectedIndex] = useState(0)
+  const [selectedIndex, setSelectedIndex] = useState(0);
+  const [imageAspectRatios, setImageAspectRatios] = useState<
+    Record<string, number>
+  >({});
+
+  const galleryImages = [...new Set(images.filter(Boolean))];
+  const activeIndex = Math.min(
+    selectedIndex,
+    Math.max(0, galleryImages.length - 1),
+  );
 
   const goNext = useCallback(() => {
-    setSelectedIndex((prev) => (prev + 1) % images.length)
-  }, [images.length])
+    if (galleryImages.length === 0) return;
+    setSelectedIndex((activeIndex + 1) % galleryImages.length);
+  }, [activeIndex, galleryImages.length]);
 
   const goPrev = useCallback(() => {
-    setSelectedIndex((prev) => (prev - 1 + images.length) % images.length)
-  }, [images.length])
+    if (galleryImages.length === 0) return;
+    setSelectedIndex(
+      (activeIndex - 1 + galleryImages.length) % galleryImages.length,
+    );
+  }, [activeIndex, galleryImages.length]);
+
+  if (galleryImages.length === 0) {
+    return (
+      <div
+        className="aspect-square rounded-md bg-muted"
+        aria-label="No product images available"
+      />
+    );
+  }
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="group relative aspect-square overflow-hidden rounded-2xl bg-muted">
+      <div
+        className="group relative w-full overflow-hidden rounded-md bg-muted"
+        style={{
+          aspectRatio: imageAspectRatios[galleryImages[activeIndex]] ?? "3 / 2",
+        }}
+      >
         <div className="relative h-full w-full">
-          {images.map((image, index) => (
+          {galleryImages.map((image, index) => (
             <div
               key={index}
               className={cn(
                 "absolute inset-0 transition-opacity duration-500",
-                selectedIndex === index ? "opacity-100 z-10" : "opacity-0 z-0"
+                activeIndex === index ? "opacity-100 z-10" : "opacity-0 z-0",
               )}
             >
-              <Zoom zoomMargin={40}>
-                <img
-                  src={image}
-                  alt={`Product image ${index + 1}`}
-                  className="h-full w-full object-cover cursor-zoom-in"
-                  width={800}
-                  height={800}
-                />
-              </Zoom>
+              <div className="h-full w-full [&_[data-rmiz]]:h-full [&_[data-rmiz]]:w-full [&_[data-rmiz-content]]:flex [&_[data-rmiz-content]]:h-full [&_[data-rmiz-content]]:w-full [&_[data-rmiz-content]]:items-center [&_[data-rmiz-content]]:justify-center">
+                <Zoom zoomMargin={40}>
+                  <img
+                    src={image}
+                    alt={`Product image ${index + 1}`}
+                    className="block h-full w-full cursor-zoom-in object-contain transition-transform ease-out duration-700 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                    onLoad={(event) => {
+                      const { naturalWidth, naturalHeight } =
+                        event.currentTarget;
+                      if (naturalWidth > 0 && naturalHeight > 0) {
+                        setImageAspectRatios((ratios) => ({
+                          ...ratios,
+                          [image]: naturalWidth / naturalHeight,
+                        }));
+                      }
+                    }}
+                  />
+                </Zoom>
+              </div>
             </div>
           ))}
         </div>
 
         {/* Left/right navigation arrows */}
-        {images.length > 1 && (
+        {galleryImages.length > 1 && (
           <>
             <Button
               variant="secondary"
@@ -71,13 +108,15 @@ export function ProductGallery({ images }: ProductGalleryProps) {
 
             {/* Dot indicators for mobile */}
             <div className="absolute bottom-3 left-1/2 z-20 flex -translate-x-1/2 gap-1.5 md:hidden">
-              {images.map((_, index) => (
+              {galleryImages.map((_, index) => (
                 <button
                   key={index}
                   onClick={() => setSelectedIndex(index)}
                   className={cn(
                     "size-2 rounded-full transition-all",
-                    selectedIndex === index ? "bg-primary w-4" : "bg-background/70"
+                    activeIndex === index
+                      ? "bg-primary w-4"
+                      : "bg-background/70",
                   )}
                   aria-label={`Go to image ${index + 1}`}
                 />
@@ -87,25 +126,25 @@ export function ProductGallery({ images }: ProductGalleryProps) {
         )}
       </div>
 
-      {images.length > 1 && (
-        <div className="hidden md:block overflow-x-auto">
+      {galleryImages.length > 1 && (
+        <div className="overflow-x-auto">
           <div className="flex gap-2 p-1">
-            {images.map((_, index) => (
+            {galleryImages.map((image, index) => (
               <button
                 key={index}
                 onClick={() => setSelectedIndex(index)}
                 className={cn(
-                  "relative size-16 shrink-0 rounded-xl bg-muted transition-all sm:size-20",
-                  selectedIndex === index
+                  "relative size-16 shrink-0 rounded-md bg-muted transition-all sm:size-20",
+                  activeIndex === index
                     ? "ring-2 ring-primary ring-offset-2 ring-offset-background"
-                    : "opacity-60 hover:opacity-100 ring-1 ring-foreground/10"
+                    : "opacity-60 hover:opacity-100 ring-1 ring-foreground/10",
                 )}
                 aria-label={`View image ${index + 1}`}
               >
                 <img
-                  src={images[index]}
+                  src={image}
                   alt={`Product thumbnail ${index + 1}`}
-                  className="h-full w-full rounded-xl object-cover"
+                  className="h-full w-full rounded-md object-cover"
                 />
               </button>
             ))}
@@ -113,5 +152,5 @@ export function ProductGallery({ images }: ProductGalleryProps) {
         </div>
       )}
     </div>
-  )
+  );
 }

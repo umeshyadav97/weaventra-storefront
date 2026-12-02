@@ -40,7 +40,7 @@ export function HeroBanner() {
                 size="lg"
                 variant="ghost"
                 className="rounded-none border border-white text-white px-8 hover:bg-white hover:text-black"
-                render={<Link href="/#our-story" />}
+                render={<Link href="/about#our-story" />}
               >
                 Our Story
               </Button>

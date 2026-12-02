@@ -110,22 +110,9 @@ export function ProductGrid({
     });
   }, [products, sortValue, internalSort]);
 
-  const imageCards = useMemo(
-    () =>
-      sorted.flatMap((product) =>
-        (product.images?.length ? product.images : [product.image]).map(
-          (image, imageIndex) => ({
-            product,
-            image,
-            imageIndex,
-          }),
-        ),
-      ),
-    [sorted],
-  );
-  // Catalogue images are a small curated set, so render the full filtered result
-  // immediately instead of hiding everything after an initial 15-image batch.
-  const displayed = imageCards;
+  // Render one card per product using its primary image. Related views stay on
+  // the product record and are available in the product detail gallery.
+  const displayed = sorted;
 
   function handleCompareToggle(productId: string) {
     setCompareSelected((prev) =>
@@ -146,7 +133,7 @@ export function ProductGrid({
     }
   }
 
-  const displayCount = imageCards.length;
+  const displayCount = displayed.length;
 
   return (
     <div className="flex flex-col gap-4">
@@ -180,7 +167,7 @@ export function ProductGrid({
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm text-muted-foreground">
-          Showing {displayed.length} of {displayCount} product image
+          Showing {displayed.length} product
           {displayCount !== 1 ? "s" : ""}
         </p>
         {/* <div className={cn("flex items-center gap-2", hideSortOnMobile && "hidden lg:flex")}>
@@ -247,10 +234,10 @@ export function ProductGrid({
         </div>
       ) : view === "grid" ? (
         <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
-          {displayed.map(({ product, image, imageIndex }) => (
+          {displayed.map((product) => (
             <ProductCard
-              key={`${product.id}-${imageIndex}-${image}`}
-              product={{ ...product, image, images: [image] }}
+              key={product.id}
+              product={product}
               view="grid"
               showCompare
               isCompareSelected={compareSelected.includes(product.id)}
@@ -260,10 +247,10 @@ export function ProductGrid({
         </div>
       ) : (
         <div className="flex flex-col gap-3">
-          {displayed.map(({ product, image, imageIndex }) => (
+          {displayed.map((product) => (
             <ProductCard
-              key={`${product.id}-${imageIndex}-${image}`}
-              product={{ ...product, image, images: [image] }}
+              key={product.id}
+              product={product}
               view="list"
             />
           ))}

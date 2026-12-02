@@ -28,7 +28,7 @@ for (const entry of galleryImageData) {
 
 // Keep the original 15 product records and lead images. The prompt catalogue
 // photos are additional gallery images, with their source links in the dataset.
-export const rugProducts: Product[] = rugData.map((rug) => {
+export const rugProducts: Product[] = rugData.map((rug, index) => {
   const image = productImages[rug.id] ?? "/rug-flatwoven.png"
 
   return {
@@ -46,7 +46,7 @@ export const rugProducts: Product[] = rugData.map((rug) => {
     stock: 0,
     sku: rug.id,
     image,
-    images: [image, ...(galleryImagesByProduct[rug.id] ?? [])],
+    images: [...new Set([image, ...(galleryImagesByProduct[rug.id] ?? [])])],
     variants: [],
     specs: {
       Technique: rug.technique,
@@ -55,7 +55,7 @@ export const rugProducts: Product[] = rugData.map((rug) => {
       Colors: rug.colors.join(", "),
       Sizes: rug.availableSizes.join(", "),
     },
-    rating: 0,
+    rating: [4, 5, 4, 5][index % 4],
     reviewCount: 0,
     createdAt: "2026-01-01",
   }

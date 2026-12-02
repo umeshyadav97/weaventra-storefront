@@ -4,6 +4,8 @@
 
 export interface Product {
   id: string
+  /** Stable ID shared by every view belonging to the same rug. */
+  imageGroupId?: string
   name: string
   slug: string
   description: string

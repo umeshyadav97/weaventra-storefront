@@ -13,7 +13,7 @@ const promptImagesFor = (firstId: number, lastId: number) =>
 const rugCategories = categories.map((category) => ({
   ...category,
   href: `/products?type=${category.slug}`,
-}))
+}));
 
 function SectionHeader({
   title,
@@ -47,7 +47,7 @@ export default function HomePage() {
       <HeroBanner />
 
       {/* Categories */}
-      <section className="mx-auto w-full max-w-full px-4 py-6 sm:px-6 sm:py-14 lg:px-8">
+      <section className="mx-auto w-full max-w-full px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
         <SectionHeader
           title="Shop by Rug Technique"
           action={{ label: "View All", href: "/products" }}
