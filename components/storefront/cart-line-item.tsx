@@ -2,6 +2,7 @@
 
 import type { CartItem } from "@/types"
 import { Button } from "@/components/ui/button"
+import { Badge } from "@/components/ui/badge"
 import {
   Tooltip,
   TooltipContent,
@@ -39,7 +40,9 @@ export function CartLineItem({ item, onQuantityChange, onRemove, onSaveForLater 
               {item.selectedVariants.map((v) => `${v.type}: ${v.value}`).join(" / ")}
             </p>
           )}
-          <p className="text-sm text-muted-foreground">${unitPrice.toFixed(2)} each</p>
+          {!item.product.priceOnRequest && (
+            <p className="text-sm text-muted-foreground">${unitPrice.toFixed(2)} each</p>
+          )}
           <div className="flex items-center gap-3 mt-1">
             {onSaveForLater && (
               <button
@@ -59,9 +62,13 @@ export function CartLineItem({ item, onQuantityChange, onRemove, onSaveForLater 
             defaultValue={item.quantity}
             onChange={(qty) => onQuantityChange?.(item.id, qty)}
           />
-          <span className="min-w-16 text-right font-semibold text-foreground">
-            ${lineTotal.toFixed(2)}
-          </span>
+          {item.product.priceOnRequest ? (
+            <Badge variant="secondary" className="whitespace-nowrap">Price on request</Badge>
+          ) : (
+            <span className="min-w-16 text-right font-semibold text-foreground">
+              ${lineTotal.toFixed(2)}
+            </span>
+          )}
           <Tooltip>
             <TooltipTrigger
               render={

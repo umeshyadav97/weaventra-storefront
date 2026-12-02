@@ -7,7 +7,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { ShoppingCart, Heart } from "lucide-react";
+import { ShoppingCart, Heart, LoaderCircle } from "lucide-react";
 import { QuantitySelector } from "@/components/storefront/quantity-selector";
 import { cn } from "@/lib/utils";
 import { useCart } from "@/context/cart-context";
@@ -30,10 +30,14 @@ export function PdpActions({
   const wishActive = isInWishlist(product.id);
   const [quantity, setQuantity] = useState(1);
   const [addedToCart, setAddedToCart] = useState(false);
+  const [isAdding, setIsAdding] = useState(false);
 
   function handleAddToCart() {
+    if (isAdding) return;
     addItem(product, quantity);
     setAddedToCart(true);
+    setIsAdding(true);
+    setTimeout(() => setIsAdding(false), 450);
     setTimeout(() => setAddedToCart(false), 2000);
   }
 
@@ -52,10 +56,16 @@ export function PdpActions({
       <Button
         size="lg"
         className="flex-[3] rounded-full"
-        disabled={product.stock === 0}
+        disabled={product.stock === 0 || isAdding}
         onClick={handleAddToCart}
       >
-        {addedToCart ? (
+        {isAdding ? (
+          <>
+            <ShoppingCart className="mr-2 size-5" />
+            Adding to Cart
+            <LoaderCircle className="ml-2 size-4 animate-spin" aria-hidden="true" />
+          </>
+        ) : addedToCart ? (
           <>
             <svg
               className="mr-2 size-5"
@@ -121,8 +131,10 @@ export function MobileStickyCart({
 }: MobileStickyCartProps) {
   const { addItem } = useCart();
   const [addedToCart, setAddedToCart] = useState(false);
+  const [isAdding, setIsAdding] = useState(false);
 
   const handleAddToCart = useCallback(() => {
+    if (isAdding) return;
     // If product has sizes but none selected, scroll to the size selector
     const hasSizes = product.variants.some((v) => v.type === "size");
     if (hasSizes && !selectedSizeLabel && sizeSelectorId) {
@@ -135,8 +147,10 @@ export function MobileStickyCart({
 
     addItem(product);
     setAddedToCart(true);
+    setIsAdding(true);
+    setTimeout(() => setIsAdding(false), 450);
     setTimeout(() => setAddedToCart(false), 2000);
-  }, [product, selectedSizeLabel, sizeSelectorId, addItem]);
+  }, [product, selectedSizeLabel, sizeSelectorId, addItem, isAdding]);
 
   if (!visible || product.stock === 0) return null;
 
@@ -172,9 +186,16 @@ export function MobileStickyCart({
         <Button
           size="lg"
           className="flex-1 rounded-full"
+          disabled={isAdding}
           onClick={handleAddToCart}
         >
-          {addedToCart ? (
+          {isAdding ? (
+            <>
+              <ShoppingCart className="mr-2 size-4" />
+              Adding to Cart
+              <LoaderCircle className="ml-2 size-4 animate-spin" aria-hidden="true" />
+            </>
+          ) : addedToCart ? (
             <>
               <svg
                 className="mr-2 size-4"

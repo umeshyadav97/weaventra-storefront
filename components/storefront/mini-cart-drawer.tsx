@@ -4,6 +4,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { ShoppingBag, X, Minus, Plus, Trash2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { Badge } from "@/components/ui/badge"
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet"
 import { Separator } from "@/components/ui/separator"
 import { ScrollArea } from "@/components/ui/scroll-area"
@@ -16,6 +17,7 @@ interface MiniCartDrawerProps {
 
 export function MiniCartDrawer({ open, onOpenChange }: MiniCartDrawerProps) {
   const { items, subtotal, removeItem, updateQuantity } = useCart()
+  const hasPriceOnRequest = items.some((item) => item.product.priceOnRequest)
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
@@ -79,9 +81,13 @@ export function MiniCartDrawer({ open, onOpenChange }: MiniCartDrawerProps) {
                             <Plus className="size-3" />
                           </button>
                         </div>
-                        <span className="text-sm font-medium text-foreground">
-                          ${((item.product.salePrice ?? item.product.price) * item.quantity).toFixed(2)}
-                        </span>
+                        {item.product.priceOnRequest ? (
+                          <Badge variant="secondary" className="whitespace-nowrap">Price on request</Badge>
+                        ) : (
+                          <span className="text-sm font-medium text-foreground">
+                            ${((item.product.salePrice ?? item.product.price) * item.quantity).toFixed(2)}
+                          </span>
+                        )}
                       </div>
                     </div>
                   </div>
@@ -92,7 +98,9 @@ export function MiniCartDrawer({ open, onOpenChange }: MiniCartDrawerProps) {
             <div className="border-t border-border p-4">
               <div className="flex items-center justify-between mb-4">
                 <span className="text-sm font-medium text-muted-foreground">Subtotal</span>
-                <span className="text-lg font-bold text-foreground">${subtotal.toFixed(2)}</span>
+                <span className="text-lg font-bold text-foreground">
+                  {hasPriceOnRequest ? "Price on request" : `$${subtotal.toFixed(2)}`}
+                </span>
               </div>
               <div className="flex flex-col gap-2">
                 <Button className="w-full" onClick={() => onOpenChange(false)} render={<Link href="/contact?from=cart" />}>

@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import { ShoppingCart } from "lucide-react";
+import { ShoppingCart, LoaderCircle } from "lucide-react";
 import { useCart } from "@/context/cart-context";
 import { toast } from "sonner";
 import type { Product } from "@/types";
@@ -14,6 +14,7 @@ interface StickyCartBarProps {
 
 export function StickyCartBar({ product, targetRef }: StickyCartBarProps) {
   const [visible, setVisible] = useState(false);
+  const [isAdding, setIsAdding] = useState(false);
   const { addItem } = useCart();
 
   useEffect(() => {
@@ -36,8 +37,11 @@ export function StickyCartBar({ product, targetRef }: StickyCartBarProps) {
   const displayPrice = product.salePrice ?? product.price;
 
   function handleAddToCart() {
+    if (isAdding) return;
     addItem(product);
     toast.success(`${product.name} added to cart`);
+    setIsAdding(true);
+    setTimeout(() => setIsAdding(false), 450);
   }
 
   return (
@@ -56,9 +60,10 @@ export function StickyCartBar({ product, targetRef }: StickyCartBarProps) {
             </span>
           )}
         </div>
-        <Button size="sm" onClick={handleAddToCart}>
+        <Button size="sm" onClick={handleAddToCart} disabled={isAdding}>
           <ShoppingCart className="mr-2 size-4" />
-          Add to Cart
+          {isAdding ? "Adding to Cart" : "Add to Cart"}
+          {isAdding && <LoaderCircle className="ml-2 size-4 animate-spin" aria-hidden="true" />}
         </Button>
       </div>
     </div>

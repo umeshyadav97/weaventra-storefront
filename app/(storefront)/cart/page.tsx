@@ -148,7 +148,11 @@ export default function CartPage() {
                     </div>
                     <div className="flex-1">
                       <h3 className="text-sm font-medium text-foreground">{item.product.name}</h3>
-                      <p className="text-sm text-muted-foreground">${(item.product.salePrice ?? item.product.price).toFixed(2)}</p>
+                      {item.product.priceOnRequest ? (
+                        <Badge variant="secondary" className="mt-1">Price on request</Badge>
+                      ) : (
+                        <p className="text-sm text-muted-foreground">${(item.product.salePrice ?? item.product.price).toFixed(2)}</p>
+                      )}
                     </div>
                     <Button size="sm" variant="outline" onClick={() => handleMoveToCart(item.id)}>
                       Move to Cart
@@ -219,7 +223,14 @@ export default function CartPage() {
             <Progress value={Math.min((subtotal / 100) * 100, 100)} className="mt-2 h-1.5" />
           </div>
 
-          <OrderSummary subtotal={subtotal} shipping={shipping} tax={tax} total={total} discount={discount} />
+          <OrderSummary
+            subtotal={subtotal}
+            shipping={shipping}
+            tax={tax}
+            total={total}
+            discount={discount}
+            priceOnRequest={items.some((item) => item.product.priceOnRequest)}
+          />
 
           {/* Estimated delivery */}
           <div className="mt-3 flex items-center gap-2 text-sm text-muted-foreground">

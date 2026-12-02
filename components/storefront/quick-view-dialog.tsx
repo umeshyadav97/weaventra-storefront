@@ -10,7 +10,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { Star, StarHalf, ShoppingCart } from "lucide-react";
+import { Star, StarHalf, ShoppingCart, LoaderCircle } from "lucide-react";
 import { useCart } from "@/context/cart-context";
 import { toast } from "sonner";
 import { formatReviewCount } from "@/components/storefront/product-card";
@@ -27,6 +27,7 @@ export function QuickViewDialog({
   onOpenChange,
 }: QuickViewDialogProps) {
   const { addItem } = useCart();
+  const [isAdding, setIsAdding] = useState(false);
   const [selectedColor, setSelectedColor] = useState<string | null>(null);
   const [selectedSize, setSelectedSize] = useState<string | null>(null);
 
@@ -37,9 +38,14 @@ export function QuickViewDialog({
     product.rating - fullStars >= 0.25 && product.rating - fullStars < 0.75;
 
   function handleAddToCart() {
+    if (isAdding) return;
     addItem(product);
+    setIsAdding(true);
     toast.success(`${product.name} added to cart`);
-    onOpenChange(false);
+    setTimeout(() => {
+      setIsAdding(false);
+      onOpenChange(false);
+    }, 450);
   }
 
   return (
@@ -137,11 +143,12 @@ export function QuickViewDialog({
             <div className="mt-auto flex flex-col gap-2 pt-2">
               <Button
                 className="w-full"
-                disabled={product.stock === 0}
+                disabled={product.stock === 0 || isAdding}
                 onClick={handleAddToCart}
               >
                 <ShoppingCart className="mr-2 size-4" />
-                {product.stock === 0 ? "Out of Stock" : "Add to Cart"}
+                {product.stock === 0 ? "Out of Stock" : isAdding ? "Adding to Cart" : "Add to Cart"}
+                {isAdding && <LoaderCircle className="ml-2 size-4 animate-spin" aria-hidden="true" />}
               </Button>
               <Link
                 href={`/products/${product.slug}`}
