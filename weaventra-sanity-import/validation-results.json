@@ -1,0 +1,44 @@
+{
+  "file": "weaventra-products.ndjson",
+  "correctedSkus": [
+    {
+      "catalogId": "hands-carp-sp-29-a",
+      "sku": "sp 29 A"
+    },
+    {
+      "catalogId": "hands-carp-sp-29-b",
+      "sku": "sp 30 B"
+    }
+  ],
+  "counts": {
+    "documents": 37,
+    "csvProducts": 37,
+    "uniqueCsvCatalogIds": 37,
+    "duplicateCsvCatalogIds": 0,
+    "duplicateCsvSkus": 0,
+    "imageFiles": 92,
+    "missingImageFiles": 0,
+    "duplicateImageFiles": 0,
+    "mappedProductImageRows": 61,
+    "imageMappingRelationshipFailures": 0,
+    "sourceDataDifferences": 0,
+    "draftDocuments": 15,
+    "documentsMissingMainImageFields": 37,
+    "documentsMissingGalleryFields": 37,
+    "productsWithoutSourceGallery": 19,
+    "unresolvedMainImageAssetReferences": 37,
+    "unresolvedGalleryAssetReferences": 24,
+    "unresolvedImageReferences": 61
+  },
+  "errors": [],
+  "warnings": [
+    "37 products have no source featured value; the property is omitted rather than defaulted."
+  ],
+  "manualReview": [
+    "Size needs dimension review for WV-RUG-004: runner.",
+    "Size needs dimension review for WV-RUG-008: runner.",
+    "Size needs dimension review for WV-RUG-013: runner."
+  ],
+  "structurallyValid": true,
+  "finalImportReady": false
+}

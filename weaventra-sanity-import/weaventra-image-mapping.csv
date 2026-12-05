@@ -1,0 +1,93 @@
+﻿catalogId,imageGroupId,productName,filename,relativePath,fileExtension,imageRole,imageView,altText,mappingConfidence,mappingReason
+,,,favicon.ico,app/favicon.ico,.ico,unmatched,unknown,,none,No explicit product catalog or detail path establishes product ownership; not matched visually.
+hands-carp-hr-13,,HR 13 Abstract Rug,hands-carp-hr-13.jpg,public/images/products/hands-carp-hr-13.jpg,.jpg,main,main,,high,Exact local path in product-catalog.json image field.
+hands-carp-hr-16,,HR 16 Abstract Rug,hands-carp-hr-16.jpg,public/images/products/hands-carp-hr-16.jpg,.jpg,main,main,,high,Exact local path in product-catalog.json image field.
+hands-carp-hr-22,,HR 22 Abstract Rug,hands-carp-hr-22.jpg,public/images/products/hands-carp-hr-22.jpg,.jpg,main,main,,high,Exact local path in product-catalog.json image field.
+hands-carp-rc-22-b,,RC 22 B Abstract Rug,hands-carp-rc-22-b.jpg,public/images/products/hands-carp-rc-22-b.jpg,.jpg,main,main,,high,Exact local path in product-catalog.json image field.
+hands-carp-rc-51-a,,RC 51 A Abstract Rug,hands-carp-rc-51-a.jpg,public/images/products/hands-carp-rc-51-a.jpg,.jpg,main,main,,high,Exact local path in product-catalog.json image field.
+hands-carp-rc-51-b,,RC 51 B Abstract Rug,hands-carp-rc-51-b.jpg,public/images/products/hands-carp-rc-51-b.jpg,.jpg,main,main,,high,Exact local path in product-catalog.json image field.
+hands-carp-sp-24,,SP 24 Geometric Rug,hands-carp-sp-24.jpg,public/images/products/hands-carp-sp-24.jpg,.jpg,main,main,,high,Exact local path in product-catalog.json image field.
+hands-carp-sp-26,,SP 26 Abstract Rug,hands-carp-sp-26.jpg,public/images/products/hands-carp-sp-26.jpg,.jpg,main,main,,high,Exact local path in product-catalog.json image field.
+hands-carp-sp-29-a,,SP 29 Abstract Rug,hands-carp-sp-29-a.jpg,public/images/products/hands-carp-sp-29-a.jpg,.jpg,main,main,,high,Exact local path in product-catalog.json image field.
+hands-carp-sp-29-b,,SP 29 Abstract Rug,hands-carp-sp-29-b.jpg,public/images/products/hands-carp-sp-29-b.jpg,.jpg,main,main,,high,Exact local path in product-catalog.json image field.
+WV-RUG-007,,Botanical Calm,botanical-calm.jpeg,public/images/products/pexels/botanical-calm.jpeg,.jpeg,main,main,,high,Exact local path in product-catalog.json image field.
+WV-RUG-011,,Cloud Texture,cloud-texture.jpeg,public/images/products/pexels/cloud-texture.jpeg,.jpeg,main,main,,high,Exact local path in product-catalog.json image field.
+WV-RUG-001,,Heritage Bloom,concept-heritage-floral.jpeg,public/images/products/pexels/concept-heritage-floral.jpeg,.jpeg,gallery,unknown,,high,Exact local path in product-details.json images array keyed by catalogId.
+WV-RUG-004,,Indigo Nomad,concept-indigo-geometric.jpeg,public/images/products/pexels/concept-indigo-geometric.jpeg,.jpeg,gallery,unknown,,high,Exact local path in product-details.json images array keyed by catalogId.
+WV-RUG-003,,Nordic Weave,concept-ivory-wool.jpeg,public/images/products/pexels/concept-ivory-wool.jpeg,.jpeg,gallery,unknown,,high,Exact local path in product-details.json images array keyed by catalogId.
+WV-RUG-013,,Jaipur Strata,concept-kilim-runner.jpeg,public/images/products/pexels/concept-kilim-runner.jpeg,.jpeg,gallery,unknown,,high,Exact local path in product-details.json images array keyed by catalogId.
+WV-RUG-008,,Monochrome Story,concept-monochrome.jpeg,public/images/products/pexels/concept-monochrome.jpeg,.jpeg,gallery,unknown,,high,Exact local path in product-details.json images array keyed by catalogId.
+WV-RUG-005,,Earthline,concept-natural-jute.jpeg,public/images/products/pexels/concept-natural-jute.jpeg,.jpeg,gallery,unknown,,high,Exact local path in product-details.json images array keyed by catalogId.
+WV-RUG-014,,Ivory Majesty,concept-silk-luxury.jpeg,public/images/products/pexels/concept-silk-luxury.jpeg,.jpeg,gallery,unknown,,high,Exact local path in product-details.json images array keyed by catalogId.
+WV-RUG-002,,Terra Form,concept-terracotta-abstract.jpeg,public/images/products/pexels/concept-terracotta-abstract.jpeg,.jpeg,gallery,unknown,,high,Exact local path in product-details.json images array keyed by catalogId.
+WV-RUG-015,,Desert Horizon,desert-horizon.jpeg,public/images/products/pexels/desert-horizon.jpeg,.jpeg,main,main,,high,Exact local path in product-catalog.json image field.
+WV-RUG-005,,Earthline,earthline.jpeg,public/images/products/pexels/earthline.jpeg,.jpeg,main,main,,high,Exact local path in product-catalog.json image field.
+WV-RUG-015,,Desert Horizon,gallery-style-bohemian.jpeg,public/images/products/pexels/gallery-style-bohemian.jpeg,.jpeg,gallery,unknown,,high,Exact local path in product-details.json images array keyed by catalogId.
+WV-RUG-012,,Modern Grid,gallery-style-modern.jpeg,public/images/products/pexels/gallery-style-modern.jpeg,.jpeg,gallery,unknown,,high,Exact local path in product-details.json images array keyed by catalogId.
+WV-RUG-007,,Botanical Calm,gallery-style-moroccan.jpeg,public/images/products/pexels/gallery-style-moroccan.jpeg,.jpeg,gallery,unknown,,high,Exact local path in product-details.json images array keyed by catalogId.
+WV-RUG-011,,Cloud Texture,gallery-style-scandinavian.jpeg,public/images/products/pexels/gallery-style-scandinavian.jpeg,.jpeg,gallery,unknown,,high,Exact local path in product-details.json images array keyed by catalogId.
+WV-RUG-006,,Royal Garnet,gallery-style-traditional.jpeg,public/images/products/pexels/gallery-style-traditional.jpeg,.jpeg,gallery,unknown,,high,Exact local path in product-details.json images array keyed by catalogId.
+WV-RUG-010,,Vintage Revival,gallery-style-vintage.jpeg,public/images/products/pexels/gallery-style-vintage.jpeg,.jpeg,gallery,unknown,,high,Exact local path in product-details.json images array keyed by catalogId.
+WV-RUG-001,,Heritage Bloom,heritage-bloom.jpeg,public/images/products/pexels/heritage-bloom.jpeg,.jpeg,main,main,,high,Exact local path in product-catalog.json image field.
+WV-RUG-004,,Indigo Nomad,indigo-nomad.jpeg,public/images/products/pexels/indigo-nomad.jpeg,.jpeg,main,main,,high,Exact local path in product-catalog.json image field.
+WV-RUG-014,,Ivory Majesty,ivory-majesty.jpeg,public/images/products/pexels/ivory-majesty.jpeg,.jpeg,main,main,,high,Exact local path in product-catalog.json image field.
+WV-RUG-013,,Jaipur Strata,jaipur-strata.jpeg,public/images/products/pexels/jaipur-strata.jpeg,.jpeg,main,main,,high,Exact local path in product-catalog.json image field.
+WV-RUG-009,,Lavender Terrain,lavender-terrain.jpeg,public/images/products/pexels/lavender-terrain.jpeg,.jpeg,main,main,,high,Exact local path in product-catalog.json image field.
+WV-RUG-012,,Modern Grid,modern-grid.jpeg,public/images/products/pexels/modern-grid.jpeg,.jpeg,main,main,,high,Exact local path in product-catalog.json image field.
+WV-RUG-008,,Monochrome Story,monochrome-story.jpeg,public/images/products/pexels/monochrome-story.jpeg,.jpeg,main,main,,high,Exact local path in product-catalog.json image field.
+WV-RUG-003,,Nordic Weave,nordic-weave.jpeg,public/images/products/pexels/nordic-weave.jpeg,.jpeg,main,main,,high,Exact local path in product-catalog.json image field.
+WV-RUG-006,,Royal Garnet,royal-garnet.jpeg,public/images/products/pexels/royal-garnet.jpeg,.jpeg,main,main,,high,Exact local path in product-catalog.json image field.
+WV-RUG-002,,Terra Form,terra-form.jpeg,public/images/products/pexels/terra-form.jpeg,.jpeg,main,main,,high,Exact local path in product-catalog.json image field.
+WV-RUG-010,,Vintage Revival,vintage-revival.jpeg,public/images/products/pexels/vintage-revival.jpeg,.jpeg,main,main,,high,Exact local path in product-catalog.json image field.
+WV-UPLOAD-001,WV-UPLOAD-001,Azure Medallion Tufted Rug,wv-upload-001-01.webp,public/images/products/uploads/wv-upload-001-01.webp,.webp,main,main,,high,Exact local path in product-catalog.json image field.
+WV-UPLOAD-001,WV-UPLOAD-001,Azure Medallion Tufted Rug,wv-upload-001-02.webp,public/images/products/uploads/wv-upload-001-02.webp,.webp,gallery,unknown,,high,Exact local path in product-details.json images array keyed by catalogId.
+WV-UPLOAD-001,WV-UPLOAD-001,Azure Medallion Tufted Rug,wv-upload-001-03.webp,public/images/products/uploads/wv-upload-001-03.webp,.webp,gallery,unknown,,high,Exact local path in product-details.json images array keyed by catalogId.
+WV-UPLOAD-001,WV-UPLOAD-001,Azure Medallion Tufted Rug,wv-upload-001-04.webp,public/images/products/uploads/wv-upload-001-04.webp,.webp,gallery,unknown,,high,Exact local path in product-details.json images array keyed by catalogId.
+WV-UPLOAD-002,WV-UPLOAD-002,Nine Fish Teal Runner,wv-upload-002-01.webp,public/images/products/uploads/wv-upload-002-01.webp,.webp,main,main,,high,Exact local path in product-catalog.json image field.
+WV-UPLOAD-002,WV-UPLOAD-002,Nine Fish Teal Runner,wv-upload-002-02.webp,public/images/products/uploads/wv-upload-002-02.webp,.webp,gallery,unknown,,high,Exact local path in product-details.json images array keyed by catalogId.
+WV-UPLOAD-002,WV-UPLOAD-002,Nine Fish Teal Runner,wv-upload-002-03.webp,public/images/products/uploads/wv-upload-002-03.webp,.webp,gallery,unknown,,high,Exact local path in product-details.json images array keyed by catalogId.
+WV-UPLOAD-002,WV-UPLOAD-002,Nine Fish Teal Runner,wv-upload-002-04.webp,public/images/products/uploads/wv-upload-002-04.webp,.webp,gallery,unknown,,high,Exact local path in product-details.json images array keyed by catalogId.
+WV-UPLOAD-003,WV-UPLOAD-003,Terracotta Abstract Tufted Rug,wv-upload-003-01.webp,public/images/products/uploads/wv-upload-003-01.webp,.webp,main,main,,high,Exact local path in product-catalog.json image field.
+WV-UPLOAD-004,WV-UPLOAD-004,Blue Floral Heritage Rug,wv-upload-004-01.webp,public/images/products/uploads/wv-upload-004-01.webp,.webp,main,main,,high,Exact local path in product-catalog.json image field.
+WV-UPLOAD-005,WV-UPLOAD-005,Burgundy Persian Heritage Rug,wv-upload-005-01.webp,public/images/products/uploads/wv-upload-005-01.webp,.webp,main,main,,high,Exact local path in product-catalog.json image field.
+WV-UPLOAD-006,WV-UPLOAD-006,Flowing Abstract Tufted Rug,wv-upload-006-01.webp,public/images/products/uploads/wv-upload-006-01.webp,.webp,main,main,,high,Exact local path in product-catalog.json image field.
+WV-UPLOAD-007,WV-UPLOAD-007,Layered Geometric Natural Rugs,wv-upload-007-01.webp,public/images/products/uploads/wv-upload-007-01.webp,.webp,main,main,,high,Exact local path in product-catalog.json image field.
+WV-UPLOAD-008,WV-UPLOAD-008,Bohemian Persian Floral Rug,wv-upload-008-01.webp,public/images/products/uploads/wv-upload-008-01.webp,.webp,main,main,,high,Exact local path in product-catalog.json image field.
+WV-UPLOAD-009,WV-UPLOAD-009,Taupe Teal Wave Tufted Rug,wv-upload-009-01.webp,public/images/products/uploads/wv-upload-009-01.webp,.webp,main,main,,high,Exact local path in product-catalog.json image field.
+WV-UPLOAD-009,WV-UPLOAD-009,Taupe Teal Wave Tufted Rug,wv-upload-009-02.webp,public/images/products/uploads/wv-upload-009-02.webp,.webp,gallery,unknown,,high,Exact local path in product-details.json images array keyed by catalogId.
+WV-UPLOAD-009,WV-UPLOAD-009,Taupe Teal Wave Tufted Rug,wv-upload-009-03.webp,public/images/products/uploads/wv-upload-009-03.webp,.webp,gallery,unknown,,high,Exact local path in product-details.json images array keyed by catalogId.
+WV-UPLOAD-010,WV-UPLOAD-010,Topographic Teal Wave Tufted Rug,wv-upload-010-01.webp,public/images/products/uploads/wv-upload-010-01.webp,.webp,main,main,,high,Exact local path in product-catalog.json image field.
+WV-UPLOAD-010,WV-UPLOAD-010,Topographic Teal Wave Tufted Rug,wv-upload-010-02.webp,public/images/products/uploads/wv-upload-010-02.webp,.webp,gallery,unknown,,high,Exact local path in product-details.json images array keyed by catalogId.
+WV-UPLOAD-010,WV-UPLOAD-010,Topographic Teal Wave Tufted Rug,wv-upload-010-03.webp,public/images/products/uploads/wv-upload-010-03.webp,.webp,gallery,unknown,,high,Exact local path in product-details.json images array keyed by catalogId.
+WV-UPLOAD-011,WV-UPLOAD-011,Scandinavian Ivory Wool Rug,wv-upload-011-01.webp,public/images/products/uploads/wv-upload-011-01.webp,.webp,main,main,,high,Exact local path in product-catalog.json image field.
+WV-UPLOAD-012,WV-UPLOAD-012,Neutral Flow Tufted Rug,wv-upload-012-01.webp,public/images/products/uploads/wv-upload-012-01.webp,.webp,main,main,,high,Exact local path in product-catalog.json image field.
+,,,rug-dhurries.png,public/rug-dhurries.png,.png,unmatched,unknown,,none,No explicit product catalog or detail path establishes product ownership; not matched visually.
+,,,rug-flatwoven.png,public/rug-flatwoven.png,.png,unmatched,unknown,,none,No explicit product catalog or detail path establishes product ownership; not matched visually.
+,,,rug-hand-hooked.png,public/rug-hand-hooked.png,.png,unmatched,unknown,,none,No explicit product catalog or detail path establishes product ownership; not matched visually.
+,,,rug-hand-knotted.png,public/rug-hand-knotted.png,.png,unmatched,unknown,,none,No explicit product catalog or detail path establishes product ownership; not matched visually.
+,,,rug-hand-tufted.png,public/rug-hand-tufted.png,.png,unmatched,unknown,,none,No explicit product catalog or detail path establishes product ownership; not matched visually.
+,,,rug-kilim.png,public/rug-kilim.png,.png,unmatched,unknown,,none,No explicit product catalog or detail path establishes product ownership; not matched visually.
+,,,1.jpg,public/rug-process/1.jpg,.jpg,unmatched,unknown,,none,No explicit product catalog or detail path establishes product ownership; not matched visually.
+,,,Binding.jpg,public/rug-process/Binding.jpg,.jpg,unmatched,unknown,,none,No explicit product catalog or detail path establishes product ownership; not matched visually.
+,,,Clipping.jpg,public/rug-process/Clipping.jpg,.jpg,unmatched,unknown,,none,No explicit product catalog or detail path establishes product ownership; not matched visually.
+,,,colour-match-ars1400-check-1600w.webp,public/rug-process/colour-match-ars1400-check-1600w.webp,.webp,unmatched,unknown,,none,No explicit product catalog or detail path establishes product ownership; not matched visually.
+,,,Cutting.jpg,public/rug-process/Cutting.jpg,.jpg,unmatched,unknown,,none,No explicit product catalog or detail path establishes product ownership; not matched visually.
+,,,different-shades-of-wool.webp,public/rug-process/different-shades-of-wool.webp,.webp,unmatched,unknown,,none,No explicit product catalog or detail path establishes product ownership; not matched visually.
+,,,Dyeing.jpg,public/rug-process/Dyeing.jpg,.jpg,unmatched,unknown,,none,No explicit product catalog or detail path establishes product ownership; not matched visually.
+,,,hand-knotting-weaving.jpg,public/rug-process/hand-knotting-weaving.jpg,.jpg,unmatched,unknown,,none,No explicit product catalog or detail path establishes product ownership; not matched visually.
+,,,hand-knotting.png,public/rug-process/hand-knotting.png,.png,unmatched,unknown,,none,No explicit product catalog or detail path establishes product ownership; not matched visually.
+,,,hand-tufting-detail.avif,public/rug-process/hand-tufting-detail.avif,.avif,unmatched,unknown,,none,No explicit product catalog or detail path establishes product ownership; not matched visually.
+,,,hand-tufting-samples.webp,public/rug-process/hand-tufting-samples.webp,.webp,unmatched,unknown,,none,No explicit product catalog or detail path establishes product ownership; not matched visually.
+,,,rug-detailing.jpg,public/rug-process/rug-detailing.jpg,.jpg,unmatched,unknown,,none,No explicit product catalog or detail path establishes product ownership; not matched visually.
+,,,rug-finishing.jpeg,public/rug-process/rug-finishing.jpeg,.jpeg,unmatched,unknown,,none,No explicit product catalog or detail path establishes product ownership; not matched visually.
+,,,rug-making-process.avif,public/rug-process/rug-making-process.avif,.avif,unmatched,unknown,,none,No explicit product catalog or detail path establishes product ownership; not matched visually.
+,,,Streching.jpg,public/rug-process/Streching.jpg,.jpg,unmatched,unknown,,none,No explicit product catalog or detail path establishes product ownership; not matched visually.
+,,,Washing.jpg,public/rug-process/Washing.jpg,.jpg,unmatched,unknown,,none,No explicit product catalog or detail path establishes product ownership; not matched visually.
+,,,weaving-techniques.jpg,public/rug-process/weaving-techniques.jpg,.jpg,unmatched,unknown,,none,No explicit product catalog or detail path establishes product ownership; not matched visually.
+,,,Weaving.jpg,public/rug-process/Weaving.jpg,.jpg,unmatched,unknown,,none,No explicit product catalog or detail path establishes product ownership; not matched visually.
+,,,yarn-winding.png,public/rug-process/yarn-winding.png,.png,unmatched,unknown,,none,No explicit product catalog or detail path establishes product ownership; not matched visually.
+,,,weaventra-home-hero.png,public/weaventra-home-hero.png,.png,unmatched,unknown,,none,No explicit product catalog or detail path establishes product ownership; not matched visually.
+,,,weaventra-logo.png,public/weaventra-logo.png,.png,unmatched,unknown,,none,No explicit product catalog or detail path establishes product ownership; not matched visually.
+,,,weaventra-our-story-living-room.png,public/weaventra-our-story-living-room.png,.png,unmatched,unknown,,none,No explicit product catalog or detail path establishes product ownership; not matched visually.
+,,,weaventra-woven-icon.png,public/weaventra-woven-icon.png,.png,unmatched,unknown,,none,No explicit product catalog or detail path establishes product ownership; not matched visually.
+,,,weaventra.png,public/weaventra.png,.png,unmatched,unknown,,none,No explicit product catalog or detail path establishes product ownership; not matched visually.

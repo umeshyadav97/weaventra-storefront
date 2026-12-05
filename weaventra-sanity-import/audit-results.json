@@ -1,0 +1,128 @@
+{
+  "sourceFiles": [
+    "data/product-catalog.json",
+    "data/product-details.json",
+    "data/weaventra-prompt-images.json"
+  ],
+  "correctedExportSkus": [
+    {
+      "catalogId": "hands-carp-sp-29-a",
+      "sku": "sp 29 A"
+    },
+    {
+      "catalogId": "hands-carp-sp-29-b",
+      "sku": "sp 30 B"
+    }
+  ],
+  "counts": {
+    "catalogRecords": 69,
+    "productDetailRecords": 69,
+    "joinedCatalogDetailPairs": 69,
+    "uniqueCatalogIds": 69,
+    "duplicateSourceProductRecords": 0,
+    "likelyRugProducts": 37,
+    "editorialOrCollectionRecordsExcludedFromProductExport": 32,
+    "promptImageDatasetEntries": 40,
+    "promptImageEntriesAreAdditionalProductRecords": 0,
+    "imageFiles": 92,
+    "uniqueImageFilesBySha256": 92,
+    "exactDuplicateImageFiles": 0,
+    "exactDuplicateGroups": 0,
+    "productsWithMainAndGalleryImageMappings": 18,
+    "productsWithAnyMappedImage": 37,
+    "productsWithCompleteDeclaredImageMappings": 37,
+    "productsWithoutGalleryImages": 19,
+    "productsWithSourceDraftStatus": 15
+  },
+  "issues": {
+    "duplicateCatalogIds": [],
+    "duplicateSkus": [],
+    "duplicateSkuProducts": [],
+    "duplicateSlugs": [],
+    "missingCatalogId": [],
+    "missingSku": [],
+    "missingName": [],
+    "missingDescription": [],
+    "missingCategory": [],
+    "invalidCategories": [],
+    "missingMainImage": [],
+    "missingLocalMainImage": [],
+    "missingDetails": [],
+    "missingSpecs": [],
+    "sizeLabelsWithoutStructuredDimensions": [
+      {
+        "id": "WV-RUG-004",
+        "value": "runner"
+      },
+      {
+        "id": "WV-RUG-008",
+        "value": "runner"
+      },
+      {
+        "id": "WV-RUG-013",
+        "value": "runner"
+      }
+    ],
+    "missingVariants": [],
+    "unmatchedLocalImages": [
+      "app/favicon.ico",
+      "public/rug-dhurries.png",
+      "public/rug-flatwoven.png",
+      "public/rug-hand-hooked.png",
+      "public/rug-hand-knotted.png",
+      "public/rug-hand-tufted.png",
+      "public/rug-kilim.png",
+      "public/rug-process/1.jpg",
+      "public/rug-process/Binding.jpg",
+      "public/rug-process/Clipping.jpg",
+      "public/rug-process/colour-match-ars1400-check-1600w.webp",
+      "public/rug-process/Cutting.jpg",
+      "public/rug-process/different-shades-of-wool.webp",
+      "public/rug-process/Dyeing.jpg",
+      "public/rug-process/hand-knotting-weaving.jpg",
+      "public/rug-process/hand-knotting.png",
+      "public/rug-process/hand-tufting-detail.avif",
+      "public/rug-process/hand-tufting-samples.webp",
+      "public/rug-process/rug-detailing.jpg",
+      "public/rug-process/rug-finishing.jpeg",
+      "public/rug-process/rug-making-process.avif",
+      "public/rug-process/Streching.jpg",
+      "public/rug-process/Washing.jpg",
+      "public/rug-process/weaving-techniques.jpg",
+      "public/rug-process/Weaving.jpg",
+      "public/rug-process/yarn-winding.png",
+      "public/weaventra-home-hero.png",
+      "public/weaventra-logo.png",
+      "public/weaventra-our-story-living-room.png",
+      "public/weaventra-woven-icon.png",
+      "public/weaventra.png"
+    ],
+    "missingGalleryImages": [
+      "hands-carp-rc-51-a",
+      "hands-carp-hr-16",
+      "hands-carp-rc-22-b",
+      "hands-carp-hr-22",
+      "hands-carp-sp-29-a",
+      "hands-carp-hr-13",
+      "hands-carp-sp-24",
+      "hands-carp-rc-51-b",
+      "hands-carp-sp-26",
+      "hands-carp-sp-29-b",
+      "WV-RUG-009",
+      "WV-UPLOAD-003",
+      "WV-UPLOAD-004",
+      "WV-UPLOAD-005",
+      "WV-UPLOAD-006",
+      "WV-UPLOAD-007",
+      "WV-UPLOAD-008",
+      "WV-UPLOAD-011",
+      "WV-UPLOAD-012"
+    ]
+  },
+  "notes": [
+    "Product-catalog.json contains 69 product-shaped records. The 32 records with WV-DATASET IDs and editorial subcategories represent site imagery/collections, not sellable rugs; they are excluded from product exports but remain untouched in source data.",
+    "All 69 catalog IDs join to 69 detail records. The 138 source rows are complementary catalog/detail records, not duplicate products.",
+    "The 40-record prompt image JSON is an image/creative index. It is not added to the product count; exact local file relationships are matched independently.",
+    "NDJSON omits image fields until Sanity assets are uploaded; image paths remain in CSV and image mapping. It is not final-import ready."
+  ]
+}
