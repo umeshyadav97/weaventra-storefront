@@ -122,7 +122,7 @@ export function getSortLabel(value: string): string {
 // ============================================================
 
 function effectivePrice(p: Product): number {
-  return p.salePrice ?? p.price
+  return p.priceOnRequest ? Number.POSITIVE_INFINITY : p.salePrice ?? p.price
 }
 
 function discountPercent(p: Product): number {
@@ -196,7 +196,8 @@ function applyFilters(products: Product[], filters: FilterState): Product[] {
   // Size (OR within)
   if (filters.sizes.length > 0) {
     result = result.filter((p) =>
-      p.variants.some((v) => v.type === "size" && filters.sizes.includes(v.value))
+      p.variants.some((v) => v.type === "size" && filters.sizes.includes(v.value)) ||
+      (p.filterSizes ?? []).some((size) => filters.sizes.includes(size))
     )
   }
 
@@ -217,7 +218,7 @@ function applyFilters(products: Product[], filters: FilterState): Product[] {
     const [min, max] = filters.priceRange
     result = result.filter((p) => {
       const ep = effectivePrice(p)
-      return ep >= min && ep <= max
+      return !p.priceOnRequest && ep >= min && ep <= max
     })
   }
 
@@ -233,7 +234,7 @@ function applyFilters(products: Product[], filters: FilterState): Product[] {
     result = result.filter((p) =>
       p.variants.some(
         (v) => v.type === "color" && filters.colours.some((c) => c.toLowerCase() === v.name.toLowerCase())
-      )
+      ) || (p.filterColours ?? []).some((colour) => filters.colours.some((c) => c.toLowerCase() === colour.toLowerCase()))
     )
   }
 
@@ -258,7 +259,7 @@ function applySorting(products: Product[], sort: string): Product[] {
       case "price-desc":
         return effectivePrice(b) - effectivePrice(a)
       case "newest":
-        return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+        return new Date(b.createdAt ?? 0).getTime() - new Date(a.createdAt ?? 0).getTime()
       case "rating":
         return b.rating - a.rating
       default: // popular
@@ -289,6 +290,12 @@ function computeFacets(allProducts: Product[], currentFilters: FilterState): Fac
       if (v.type === "size" && !seen.has(v.value)) {
         seen.add(v.value)
         sizeMap.set(v.value, (sizeMap.get(v.value) ?? 0) + 1)
+      }
+    })
+    ;(p.filterSizes ?? []).forEach((size) => {
+      if (!seen.has(size)) {
+        seen.add(size)
+        sizeMap.set(size, (sizeMap.get(size) ?? 0) + 1)
       }
     })
   })
@@ -337,6 +344,12 @@ function computeFacets(allProducts: Product[], currentFilters: FilterState): Fac
         colourMap.set(v.name, (colourMap.get(v.name) ?? 0) + 1)
       }
     })
+    ;(p.filterColours ?? []).forEach((colour) => {
+      if (!seen.has(colour)) {
+        seen.add(colour)
+        colourMap.set(colour, (colourMap.get(colour) ?? 0) + 1)
+      }
+    })
   })
   const colours: FacetOption[] = Array.from(colourMap.entries())
     .map(([value, count]) => ({
@@ -366,9 +379,9 @@ function computeFacets(allProducts: Product[], currentFilters: FilterState): Fac
   }))
 
   // Price range (from all products, not filtered)
-  const prices = allProducts.map(effectivePrice)
-  const priceMin = Math.floor(Math.min(...prices))
-  const priceMax = Math.ceil(Math.max(...prices))
+  const prices = allProducts.filter((p) => !p.priceOnRequest).map(effectivePrice)
+  const priceMin = prices.length ? Math.floor(Math.min(...prices)) : 0
+  const priceMax = prices.length ? Math.ceil(Math.max(...prices)) : 0
 
   return { sizes, categories, brands, colours, discounts, ratings, priceMin, priceMax }
 }

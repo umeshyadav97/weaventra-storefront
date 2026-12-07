@@ -11,11 +11,11 @@ import { PdpClient } from "@/components/storefront/pdp-client";
 import { ReviewSnapshot } from "@/components/storefront/review-snapshot";
 import { Star, StarHalf } from "lucide-react";
 import {
-  products,
   reviews,
   productBundles,
   productQuestions,
 } from "@/data/seed";
+import { getStorefrontProducts } from "@/lib/sanity/products";
 
 interface ProductDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -25,6 +25,7 @@ export async function generateMetadata({
   params,
 }: ProductDetailPageProps): Promise<Metadata> {
   const { slug } = await params;
+  const products = await getStorefrontProducts();
   const product = products.find((p) => p.slug === slug);
   return { title: product?.name ?? "Product" };
 }
@@ -33,6 +34,7 @@ export default async function ProductDetailPage({
   params,
 }: ProductDetailPageProps) {
   const { slug } = await params;
+  const products = await getStorefrontProducts();
   const product = products.find((p) => p.slug === slug);
   if (!product) notFound();
 

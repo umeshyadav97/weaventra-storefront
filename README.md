@@ -40,3 +40,7 @@ The cart links to the WEAVENTRA enquiry page. This project does not currently in
 ## License
 
 See `LICENSE` for the MIT license and its retained copyright notice.
+
+## Product catalogue data
+
+The Product Catalog, its category listings, and product detail pages now read published active product records from the Sanity production dataset through lib/sanity. The existing local product modules and JSON records are preserved in data/seed.ts and related data files for rollback and other storefront surfaces.

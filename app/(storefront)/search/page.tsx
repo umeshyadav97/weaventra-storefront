@@ -4,7 +4,10 @@ import Link from "next/link"
 import { Clock, TrendingUp } from "lucide-react"
 import { SearchBar } from "@/components/storefront/search-bar"
 import { ProductCard } from "@/components/storefront/product-card"
-import { categories, products } from "@/data/seed"
+import { categories } from "@/data/seed"
+import { getStorefrontProducts } from "@/lib/sanity/products"
+import { matchesProductSearch } from "@/lib/product-search"
+import type { Product } from "@/types"
 
 export const metadata: Metadata = { title: "Search" }
 
@@ -37,15 +40,16 @@ interface SearchPageProps {
 export default async function SearchPage({ searchParams }: SearchPageProps) {
   const { q = "" } = await searchParams
   const query = q.trim().toLowerCase()
+  let products: Product[] = []
+  let fetchFailed = false
+  try {
+    products = await getStorefrontProducts()
+  } catch {
+    fetchFailed = true
+  }
 
   const results = query
-    ? products.filter(
-        (p) =>
-          p.status === "active" &&
-          (p.name.toLowerCase().includes(query) ||
-            p.category.toLowerCase().includes(query) ||
-            p.tags.some((t) => t.toLowerCase().includes(query)))
-      )
+    ? products.filter((product) => matchesProductSearch(product, query))
     : []
 
   return (
@@ -53,8 +57,14 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
       <h1 className="mb-6 text-3xl font-bold text-foreground md:text-4xl">Search Products</h1>
 
       <div className="mb-8">
-        <SearchBar products={products.filter((p) => p.status === "active")} />
+        <SearchBar products={products} />
       </div>
+
+      {fetchFailed && (
+        <p role="status" className="mb-6 rounded-md border border-border p-4 text-sm text-muted-foreground">
+          Search is temporarily unavailable. Please try again shortly.
+        </p>
+      )}
 
       {query && (
         <div>

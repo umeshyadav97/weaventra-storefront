@@ -5,6 +5,7 @@ import Link from "next/link"
 import type { Product } from "@/types"
 import { Input } from "@/components/ui/input"
 import { Search } from "lucide-react"
+import { matchesProductSearch } from "@/lib/product-search"
 
 interface SearchBarProps {
   products: Product[]
@@ -17,11 +18,7 @@ export function SearchBar({ products }: SearchBarProps) {
 
   const filtered = query.trim()
     ? products
-        .filter(
-          (p) =>
-            p.name.toLowerCase().includes(query.toLowerCase()) ||
-            p.category.toLowerCase().includes(query.toLowerCase())
-        )
+        .filter((product) => matchesProductSearch(product, query))
         .slice(0, 6)
     : []
 

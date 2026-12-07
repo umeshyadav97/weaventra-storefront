@@ -77,7 +77,9 @@ export function QuickViewDialog({
             </div>
 
             <div className="flex items-baseline gap-2">
-              {product.salePrice ? (
+              {product.priceOnRequest ? (
+                <span className="text-xl font-bold text-foreground">Price on request</span>
+              ) : product.salePrice ? (
                 <>
                   <span className="text-xl font-bold text-foreground">
                     ${product.salePrice.toFixed(2)}

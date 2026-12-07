@@ -25,9 +25,12 @@ export interface Product {
   images: string[]
   variants: ProductVariant[]
   specs: Record<string, string>
+  /** Specification facets used when a product has no explicit variants. */
+  filterSizes?: string[]
+  filterColours?: string[]
   rating: number
   reviewCount: number
-  createdAt: string
+  createdAt?: string
 }
 
 export interface ProductVariant {

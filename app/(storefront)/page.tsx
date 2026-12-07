@@ -6,9 +6,6 @@ import { categories } from "@/data/seed";
 import { ArrowRight } from "lucide-react";
 import promptImages from "@/data/weaventra-prompt-images.json";
 import { EditorialImageGrid } from "@/components/storefront/editorial-image-grid";
-import { SanityIntegrationTest } from "@/components/sanity/sanity-integration-test";
-import { getPublishedActiveProducts } from "@/lib/sanity/products";
-import type { SanityPreviewProduct } from "@/lib/sanity/products";
 
 const promptImagesFor = (firstId: number, lastId: number) =>
   promptImages.filter(({ id }) => id >= firstId && id <= lastId);
@@ -43,25 +40,11 @@ function SectionHeader({
   );
 }
 
-export default async function HomePage() {
-  let sanityProducts: SanityPreviewProduct[] | null = null;
-  let sanityFetchFailed = false;
-  if (process.env.NODE_ENV === "development") {
-    try {
-      sanityProducts = await getPublishedActiveProducts();
-    } catch {
-      sanityFetchFailed = true;
-    }
-  }
-
+export default function HomePage() {
   return (
     <div className="flex flex-col">
       {/* Hero */}
       <HeroBanner />
-
-      {process.env.NODE_ENV === "development" && (
-        <SanityIntegrationTest products={sanityProducts ?? []} error={sanityFetchFailed} />
-      )}
 
       {/* Categories */}
       <section className="mx-auto w-full max-w-full px-4 py-6 sm:px-6 sm:py-8 lg:px-8">

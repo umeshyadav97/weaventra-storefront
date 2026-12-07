@@ -1,7 +1,8 @@
 import Link from "next/link"
 import { notFound } from "next/navigation"
-import { categories, catalogueProducts } from "@/data/seed"
+import { categories } from "@/data/seed"
 import { CategoryClient } from "./category-client"
+import { getStorefrontProducts } from "@/lib/sanity/products"
 
 interface CategoryPageProps {
   params: Promise<{ slug: string }>
@@ -18,7 +19,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
   const category = categories.find((c) => c.slug === slug)
   if (!category) notFound()
 
-  const categoryProducts = catalogueProducts.filter(
+  const categoryProducts = (await getStorefrontProducts()).filter(
     (p) => p.category.toLowerCase() === category.name.toLowerCase() && p.status === "active"
   )
 

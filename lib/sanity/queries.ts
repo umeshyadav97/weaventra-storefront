@@ -1,7 +1,10 @@
 export const publishedActiveProductsQuery = `*[_type == "product" && status == "active"] | order(name asc) {
   _id,
+  _createdAt,
   catalogId,
+  imageGroupId,
   name,
+  brand,
   ...select(defined(slug.current) => {"slug": slug.current}),
   ...select(defined(description) => {description}),
   ...select(defined(longDescription) => {longDescription}),
@@ -14,6 +17,7 @@ export const publishedActiveProductsQuery = `*[_type == "product" && status == "
   ...select(defined(price) => {price}),
   ...select(defined(priceOnRequest) => {priceOnRequest}),
   ...select(defined(salePrice) => {salePrice}),
+  sku,
   ...select(defined(stock) => {stock}),
   ...select(defined(stockKnown) => {stockKnown}),
   ...select(defined(image.asset->url) => {"mainImage": {

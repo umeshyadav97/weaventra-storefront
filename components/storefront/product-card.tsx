@@ -63,7 +63,8 @@ function StarRating({ rating, count }: { rating: number; count: number }) {
   )
 }
 
-function isNewArrival(createdAt: string): boolean {
+function isNewArrival(createdAt?: string): boolean {
+  if (!createdAt) return false
   const created = new Date(createdAt)
   const now = new Date()
   const diffDays = (now.getTime() - created.getTime()) / (1000 * 60 * 60 * 24)

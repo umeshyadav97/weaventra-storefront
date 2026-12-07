@@ -12,10 +12,11 @@ import {
   useProductFilters,
   type FilterState,
 } from "@/hooks/use-product-filters";
-import { categories, catalogueProducts } from "@/data/seed";
+import { categories } from "@/data/seed";
 import { useSearchParams } from "next/navigation";
+import type { Product } from "@/types";
 
-function ProductsPageInner() {
+function ProductsPageInner({ products, loadFailed }: { products: Product[]; loadFailed: boolean }) {
   const searchParams = useSearchParams();
   const showWeaventraRugs = searchParams.get("catalog") === "weaventra";
   const selectedType = searchParams.get("type");
@@ -23,16 +24,13 @@ function ProductsPageInner() {
     (category) => category.slug === selectedType,
   );
   const activeProducts = useMemo(() => {
-    const active = catalogueProducts.filter(
-      (product) => product.status === "active",
-    );
-    if (!selectedType) return active;
+    if (!selectedType) return products;
     if (!selectedCategory) return [];
-    return active.filter(
+    return products.filter(
       (product) =>
         product.category.toLowerCase() === selectedCategory.name.toLowerCase(),
     );
-  }, [selectedType, selectedCategory]);
+  }, [products, selectedType, selectedCategory]);
 
   const {
     filters,
@@ -86,6 +84,12 @@ function ProductsPageInner() {
         )}
       </div>
 
+      {loadFailed && (
+        <p role="status" className="mb-6 rounded-md border border-border p-4 text-sm text-muted-foreground">
+          Product information is temporarily unavailable. Please try again shortly.
+        </p>
+      )}
+
       <div className="flex gap-8">
         {/* Desktop sidebar filters */}
         <aside className="hidden w-[260px] shrink-0 lg:block lg:sticky lg:top-20 lg:self-start lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto lg:pr-2 scrollbar-thin">
@@ -111,6 +115,8 @@ function ProductsPageInner() {
             sortValue={filters.sort}
             onSortChange={setSort}
             hideSortOnMobile
+            infiniteScroll
+            initialBatchSize={12}
           />
         </div>
       </div>
@@ -123,12 +129,12 @@ function ProductsPageInner() {
       />
 
       {/* Mobile sort sheet */}
-      {/* <SortSheet
+      <SortSheet
         open={sortSheetOpen}
         onOpenChange={setSortSheetOpen}
         currentSort={filters.sort}
         onSortChange={setSort}
-      /> */}
+      />
 
       {/* Mobile filter sheet */}
       <FilterSheet
@@ -142,10 +148,10 @@ function ProductsPageInner() {
   );
 }
 
-export function ProductsPageClient() {
+export function ProductsPageClient({ products, loadFailed = false }: { products: Product[]; loadFailed?: boolean }) {
   return (
     <Suspense fallback={null}>
-      <ProductsPageInner />
+      <ProductsPageInner products={products} loadFailed={loadFailed} />
     </Suspense>
   );
 }

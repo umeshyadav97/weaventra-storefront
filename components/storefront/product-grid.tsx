@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo, useEffect, useRef, useCallback } from "react";
 import type { Product } from "@/types";
 import { ProductCard } from "@/components/storefront/product-card";
 import { Button } from "@/components/ui/button";
@@ -37,6 +37,9 @@ interface ProductGridProps {
   onSortChange?: (value: string) => void;
   /** Hide the sort control (used when mobile bottom bar owns sort) */
   hideSortOnMobile?: boolean;
+  /** Incrementally render the supplied product list as the user scrolls. */
+  infiniteScroll?: boolean;
+  initialBatchSize?: number;
 }
 
 const VIEW_STORAGE_KEY = "plp-view-mode";
@@ -61,6 +64,8 @@ export function ProductGrid({
   sortValue,
   onSortChange,
   hideSortOnMobile = false,
+  infiniteScroll = false,
+  initialBatchSize = 12,
 }: ProductGridProps) {
   // View toggle with localStorage persistence
   const [view, setView] = useState<"grid" | "list">(defaultView);
@@ -100,7 +105,7 @@ export function ProductGrid({
           return (b.salePrice ?? b.price) - (a.salePrice ?? a.price);
         case "newest":
           return (
-            new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+            new Date(b.createdAt ?? 0).getTime() - new Date(a.createdAt ?? 0).getTime()
           );
         case "rating":
           return b.rating - a.rating;
@@ -110,9 +115,49 @@ export function ProductGrid({
     });
   }, [products, sortValue, internalSort]);
 
-  // Render one card per product using its primary image. Related views stay on
-  // the product record and are available in the product detail gallery.
-  const displayed = sorted;
+  const datasetKey = useMemo(() => sorted.map((product) => product.id).join("|"), [sorted]);
+  const [batchState, setBatchState] = useState({ key: "", count: initialBatchSize });
+  const [pendingKey, setPendingKey] = useState<string | null>(null);
+  const pendingKeyRef = useRef<string | null>(null);
+  const sentinelRef = useRef<HTMLDivElement>(null);
+  const loadTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const visibleCount = infiniteScroll
+    ? batchState.key === datasetKey ? batchState.count : initialBatchSize
+    : sorted.length;
+  const displayed = infiniteScroll ? sorted.slice(0, visibleCount) : sorted;
+  const hasMore = visibleCount < sorted.length;
+  const isLoadingMore = pendingKey === datasetKey;
+
+  useEffect(() => () => {
+    if (loadTimerRef.current) clearTimeout(loadTimerRef.current);
+    if (pendingKeyRef.current === datasetKey) pendingKeyRef.current = null;
+  }, [datasetKey]);
+
+  const loadMore = useCallback(() => {
+    if (!infiniteScroll || !hasMore || isLoadingMore || pendingKeyRef.current === datasetKey) return;
+    pendingKeyRef.current = datasetKey;
+    setPendingKey(datasetKey);
+    loadTimerRef.current = setTimeout(() => {
+      if (pendingKeyRef.current !== datasetKey) return;
+      setBatchState({
+        key: datasetKey,
+        count: Math.min(visibleCount + initialBatchSize, sorted.length),
+      });
+      pendingKeyRef.current = null;
+      setPendingKey((current) => current === datasetKey ? null : current);
+    }, 100);
+  }, [datasetKey, hasMore, infiniteScroll, initialBatchSize, isLoadingMore, sorted.length, visibleCount]);
+
+  useEffect(() => {
+    const sentinel = sentinelRef.current;
+    if (!infiniteScroll || !hasMore || !sentinel || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      ([entry]) => { if (entry.isIntersecting) loadMore(); },
+      { rootMargin: "500px 0px" },
+    );
+    observer.observe(sentinel);
+    return () => observer.disconnect();
+  }, [hasMore, infiniteScroll, loadMore]);
 
   function handleCompareToggle(productId: string) {
     setCompareSelected((prev) =>
@@ -170,7 +215,7 @@ export function ProductGrid({
           Showing {displayed.length} product
           {displayCount !== 1 ? "s" : ""}
         </p>
-        {/* <div className={cn("flex items-center gap-2", hideSortOnMobile && "hidden lg:flex")}>
+        <div className={cn("flex items-center gap-2", hideSortOnMobile && "hidden lg:flex")}>
           <span className="text-sm text-muted-foreground whitespace-nowrap">Sort by:</span>
           <Select value={effectiveSort} onValueChange={handleSortChange}>
             <SelectTrigger className="w-48">
@@ -218,7 +263,7 @@ export function ProductGrid({
               <TooltipContent>List view</TooltipContent>
             </Tooltip>
           </div>
-        </div> */}
+        </div>
       </div>
 
       {displayed.length === 0 ? (
@@ -254,6 +299,29 @@ export function ProductGrid({
               view="list"
             />
           ))}
+        </div>
+      )}
+
+      {infiniteScroll && sorted.length > 0 && (
+        <div className="flex min-h-12 flex-col items-center justify-center gap-2 py-4" aria-live="polite">
+          {hasMore ? (
+            <>
+              <div ref={sentinelRef} className="h-1 w-full" aria-hidden="true" />
+              {isLoadingMore ? (
+                <p role="status" className="text-sm text-muted-foreground">Loading more products…</p>
+              ) : (
+                <button
+                  type="button"
+                  onClick={loadMore}
+                  className="rounded-md border border-border px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  Load more products
+                </button>
+              )}
+            </>
+          ) : (
+            <p role="status" className="text-sm text-muted-foreground">You’ve reached the end of the results.</p>
+          )}
         </div>
       )}
 
