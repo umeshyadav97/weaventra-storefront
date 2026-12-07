@@ -2,6 +2,8 @@ import { sanityClient } from "@/lib/sanity/client";
 import { publishedActiveProductsQuery } from "@/lib/sanity/queries";
 import type { Product, ProductVariant } from "@/types";
 
+export const SANITY_PRODUCTS_CACHE_TAG = "sanity-products";
+
 export interface SanityProductImage {
   _key?: string;
   url?: string;
@@ -40,7 +42,14 @@ export interface SanityProductRecord {
 }
 
 export async function getPublishedActiveProducts(): Promise<SanityProductRecord[]> {
-  return sanityClient.fetch<SanityProductRecord[]>(publishedActiveProductsQuery);
+  return sanityClient.withConfig({ useCdn: false }).fetch<SanityProductRecord[]>(
+    publishedActiveProductsQuery,
+    {},
+    {
+      cache: "force-cache",
+      next: { tags: [SANITY_PRODUCTS_CACHE_TAG] },
+    },
+  );
 }
 
 function formatSpecValue(value: unknown): string | undefined {
